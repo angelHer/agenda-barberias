@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bone: #f4f1ea;
+  --color-ink: #16181d;
+  --color-muted: #5c5a55;
+  --color-line: #ddd6c8;
+  --color-surface: #ffffff;
+  --color-rust: #9e3f1c;
+  --color-night: #121418;
+  --color-night-card: #1e2128;
+  --color-night-line: #2a2e36;
+  --color-night-line-2: #3a3f48;
+  --color-night-text: #f2efe8;
+  --color-night-muted: #a19d95;
+  --color-amber: #e9a55b;
+  --color-wa-bg: #e3ede4;
+  --color-wa-text: #2f6b45;
+  --color-soft: #c9c5bc;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+
+  --radius-card: 16px;
+  --radius-btn: 14px;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-amber);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility tema-cliente {
+  background-color: var(--color-bone);
+  color: var(--color-ink);
+}
+
+@utility tema-barbero {
+  background-color: var(--color-night);
+  color: var(--color-night-text);
+  color-scheme: dark;
+}
+
+/* Diagonal stripes for blocked time in the agenda. */
+@utility rayado {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 8px,
+    rgb(255 255 255 / 0.06) 8px 16px
+  );
+}
+
+@keyframes pulso {
+  50% {
+    opacity: 0.5;
+  }
+}
+@utility skeleton {
+  animation: pulso 1.6s ease-in-out infinite;
+  background-color: rgb(127 127 127 / 0.18);
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

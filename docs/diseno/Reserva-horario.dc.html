@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reserva: barbero y horario</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#16181D}a:hover{color:#B4542D}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F1EA; font-family: Inter, system-ui, sans-serif; color: #16181D; display: flex; flex-direction: column; padding: 16px 20px 24px; gap: 16px">
+  <div style="display: flex; align-items: center; gap: 8px">
+    <a href="Main.dc.html" aria-label="Regresar" style="width: 44px; height: 44px; border-radius: 12px; border: 2px solid #DDD6C8; display: flex; align-items: center; justify-content: center; box-sizing: border-box">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </a>
+    <div style="display: flex; gap: 6px; flex: 1; padding-left: 8px">
+      <div style="flex: 1; height: 4px; border-radius: 2px; background: #16181D"></div>
+      <div style="flex: 1; height: 4px; border-radius: 2px; background: #16181D"></div>
+      <div style="flex: 1; height: 4px; border-radius: 2px; background: #DDD6C8"></div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5C5A55">Paso 2 de 3 · Corte de cabello</span>
+    <h1 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 28px; line-height: 1.1">¿Con quién y cuándo?</h1>
+  </div>
+
+  <div style="display: flex; gap: 10px">
+    <sc-for list="{{barbers}}" as="b" hint-placeholder-count="4">
+      <button type="button" onClick="{{b.pick}}" style="display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; background: none; border: none; padding: 0; cursor: pointer">
+        <div style="{{b.ring}}">{{b.initials}}</div>
+        <span style="font-size: 13px; font-weight: 500; color: #16181D">{{b.name}}</span>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="display: flex; gap: 8px">
+    <sc-for list="{{days}}" as="d" hint-placeholder-count="6">
+      <button type="button" onClick="{{d.pick}}" disabled="{{d.closed}}" style="{{d.style}}">
+        <span style="font-size: 12px; font-weight: 500">{{d.dow}}</span>
+        <span style="font-family: Archivo, sans-serif; font-size: 18px; font-weight: 800">{{d.num}}</span>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0">
+    <span style="font-size: 13px; font-weight: 600; color: #5C5A55">Horarios disponibles · {{dayLabel}}</span>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{slots}}" as="s" hint-placeholder-count="12">
+        <button type="button" onClick="{{s.pick}}" disabled="{{s.busy}}" style="{{s.style}}">{{s.label}}</button>
+      </sc-for>
+    </div>
+    <span style="font-size: 12px; color: #5C5A55">Los horarios tachados ya están ocupados.</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px; flex-shrink: 0">
+    <div style="display: flex; justify-content: space-between; font-size: 14px">
+      <span style="color: #5C5A55">Tu cita</span>
+      <span style="font-weight: 600">{{summary}}</span>
+    </div>
+    <a href="Reserva-datos.dc.html" style="display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 14px; background: #16181D; color: #F4F1EA; text-decoration: none; font-weight: 600; font-size: 16px">Continuar</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { barber: 'luis', day: 10, slot: '5:30 pm' };
+  }
+  renderVals() {
+    const st = this.state;
+    const barbers = [
+      { id: 'any', name: 'Cualquiera', initials: '?' },
+      { id: 'luis', name: 'Luis', initials: 'LM' },
+      { id: 'tono', name: 'Toño', initials: 'AG' },
+      { id: 'memo', name: 'Memo', initials: 'GR' }
+    ];
+    const days = [
+      { num: 10, dow: 'Jue' }, { num: 11, dow: 'Vie' }, { num: 12, dow: 'Sáb' },
+      { num: 13, dow: 'Dom', closed: true }, { num: 14, dow: 'Lun' }, { num: 15, dow: 'Mar' }
+    ];
+    const busy = ['10:00 am', '12:00 pm', '4:00 pm', '6:30 pm'];
+    const times = ['10:00 am', '10:45 am', '11:30 am', '12:00 pm', '1:00 pm', '3:00 pm', '4:00 pm', '4:45 pm', '5:30 pm', '6:30 pm', '7:00 pm', '7:30 pm'];
+    const dayName = { 10: 'jueves 10 dic', 11: 'viernes 11 dic', 12: 'sábado 12 dic', 14: 'lunes 14 dic', 15: 'martes 15 dic' };
+    const dowShort = { 10: 'Jue', 11: 'Vie', 12: 'Sáb', 14: 'Lun', 15: 'Mar' };
+    const bName = barbers.find((b) => b.id === st.barber).name;
+    return {
+      barbers: barbers.map((b) => ({
+        ...b,
+        ring: 'width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;box-sizing:border-box;' +
+          (st.barber === b.id ? 'background:#16181D;color:#F4F1EA;box-shadow:0 0 0 3px #F4F1EA,0 0 0 5px #16181D;' : 'background:#E8E2D5;color:#16181D;'),
+        pick: () => this.setState({ barber: b.id })
+      })),
+      days: days.map((d) => ({
+        ...d,
+        closed: !!d.closed,
+        style: 'flex:1;height:64px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;box-sizing:border-box;' +
+          (d.closed ? 'background:transparent;border:2px dashed #DDD6C8;color:#8A867E;cursor:default;' :
+            st.day === d.num ? 'background:#16181D;border:2px solid #16181D;color:#F4F1EA;' : 'background:#FFFFFF;border:2px solid #DDD6C8;color:#16181D;'),
+        pick: () => this.setState({ day: d.num })
+      })),
+      slots: times.map((t) => {
+        const isBusy = busy.includes(t);
+        const sel = st.slot === t;
+        return {
+          label: t,
+          busy: isBusy,
+          style: 'height:44px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;box-sizing:border-box;' +
+            (isBusy ? 'background:transparent;border:2px solid #E8E2D5;color:#8A867E;text-decoration:line-through;cursor:default;' :
+              sel ? 'background:#16181D;border:2px solid #16181D;color:#F4F1EA;' : 'background:#FFFFFF;border:2px solid #DDD6C8;color:#16181D;'),
+          pick: () => this.setState({ slot: t })
+        };
+      }),
+      dayLabel: dayName[st.day],
+      summary: (st.barber === 'any' ? 'Cualquier barbero' : bName) + ' · ' + dowShort[st.day] + ' ' + st.day + ' · ' + st.slot
+    };
+  }
+}
+</script>
+</body>
+</html>

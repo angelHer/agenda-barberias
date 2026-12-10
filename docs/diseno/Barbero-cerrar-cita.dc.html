@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Barbero: terminar cita</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#F2EFE8}a:hover{color:#E9A55B}
+button,textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #121418; font-family: Inter, system-ui, sans-serif; color: #F2EFE8; display: flex; flex-direction: column; padding: 16px 20px 24px; gap: 14px">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <a href="Barbero-agenda.dc.html" aria-label="Regresar a la agenda" style="width: 44px; height: 44px; border-radius: 12px; background: #1E2128; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </a>
+    <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+      <h1 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.1">Terminar cita</h1>
+      <a href="Barbero-ficha-cliente.dc.html" style="font-size: 13px; color: #A19D95; text-decoration: none">Diego Ramírez · Corte + barba · 11:30</a>
+    </div>
+  </div>
+
+  <div style="display: flex; padding: 4px; border-radius: 12px; background: #1E2128">
+    <button type="button" onClick="{{markDone}}" style="{{doneTab}}">Atendido</button>
+    <button type="button" onClick="{{markNoShow}}" style="{{noShowTab}}">No vino</button>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; border-radius: 12px; background: #1E2128">
+    <span style="font-size: 12px; font-weight: 600; color: #E9A55B">La vez pasada · 2 nov</span>
+    <span style="font-size: 13px; line-height: 1.4; color: #D6D2CA">Máquina #2 lados, tijera arriba. Barba corta, sin navaja en el cuello.</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; font-weight: 600; color: #A19D95">Fotos del corte</span>
+    <div style="display: flex; gap: 8px">
+      <div data-picture-slot style="flex: 1; height: 136px; border-radius: 12px; background: #1E2128; border: 2px dashed #3A3F48; color: #A19D95; font-size: 13px; display: flex; align-items: center; justify-content: center; box-sizing: border-box">Frente</div>
+      <div data-picture-slot style="flex: 1; height: 136px; border-radius: 12px; background: #1E2128; border: 2px dashed #3A3F48; color: #A19D95; font-size: 13px; display: flex; align-items: center; justify-content: center; box-sizing: border-box">Lado</div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; font-weight: 600; color: #A19D95">¿Qué le hiciste? Toca para agregar</span>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <sc-for list="{{chips}}" as="c" hint-placeholder-count="7">
+        <button type="button" onClick="{{c.toggle}}" style="{{c.style}}">{{c.label}}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <label for="nota" style="font-size: 13px; font-weight: 600; color: #A19D95">Nota para la próxima vez</label>
+    <textarea id="nota" rows="3" style="resize: none; border-radius: 12px; border: 2px solid #2A2E36; background: #1E2128; color: #F2EFE8; font-size: 14px; line-height: 1.4; padding: 10px 12px; box-sizing: border-box">Pidió un poco más corto arriba que la vez pasada.</textarea>
+  </div>
+
+  <a href="Barbero-agenda.dc.html" style="display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 14px; background: #E9A55B; color: #16181D; text-decoration: none; font-weight: 600; font-size: 16px; margin-top: auto; flex-shrink: 0">Guardar y siguiente cliente</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { status: 'done', on: ['Degradado bajo', 'Tijera arriba', 'Barba perfilada'] };
+  }
+  renderVals() {
+    const tab = 'flex:1;height:44px;border:none;border-radius:9px;font-size:15px;font-weight:600;cursor:pointer;';
+    const labels = ['Degradado bajo', 'Degradado medio', 'Máquina #1', 'Máquina #2', 'Tijera arriba', 'Barba perfilada', 'Sin navaja'];
+    const on = this.state.on;
+    return {
+      doneTab: tab + (this.state.status === 'done' ? 'background:#F2EFE8;color:#121418;' : 'background:transparent;color:#A19D95;'),
+      noShowTab: tab + (this.state.status === 'noshow' ? 'background:#E8A08A;color:#121418;' : 'background:transparent;color:#A19D95;'),
+      markDone: () => this.setState({ status: 'done' }),
+      markNoShow: () => this.setState({ status: 'noshow' }),
+      chips: labels.map((l) => {
+        const active = on.includes(l);
+        return {
+          label: l,
+          style: 'height:36px;padding:0 12px;border-radius:18px;font-size:13px;font-weight:600;cursor:pointer;box-sizing:border-box;' +
+            (active ? 'background:#E9A55B;color:#16181D;border:2px solid #E9A55B;' : 'background:transparent;color:#D6D2CA;border:2px solid #3A3F48;'),
+          toggle: () => this.setState({ on: active ? on.filter((x) => x !== l) : on.concat([l]) })
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

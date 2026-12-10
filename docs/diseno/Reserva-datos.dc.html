@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reserva: tus datos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#16181D}a:hover{color:#B4542D}
+input,button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F1EA; font-family: Inter, system-ui, sans-serif; color: #16181D; display: flex; flex-direction: column; padding: 16px 20px 24px; gap: 16px">
+  <div style="display: flex; align-items: center; gap: 8px">
+    <a href="Reserva-horario.dc.html" aria-label="Regresar" style="width: 44px; height: 44px; border-radius: 12px; border: 2px solid #DDD6C8; display: flex; align-items: center; justify-content: center; box-sizing: border-box">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </a>
+    <div style="display: flex; gap: 6px; flex: 1; padding-left: 8px">
+      <div style="flex: 1; height: 4px; border-radius: 2px; background: #16181D"></div>
+      <div style="flex: 1; height: 4px; border-radius: 2px; background: #16181D"></div>
+      <div style="flex: 1; height: 4px; border-radius: 2px; background: #16181D"></div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5C5A55">Paso 3 de 3 · Tus datos</span>
+    <h1 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 28px; line-height: 1.1">¿A nombre de quién?</h1>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: #FFFFFF">
+    <div style="display: flex; flex-direction: column; gap: 2px; flex: 1">
+      <span style="font-weight: 600; font-size: 14px">Corte de cabello · Luis</span>
+      <span style="font-size: 13px; color: #5C5A55">Jueves 10 dic · 5:30 pm · 40 min</span>
+    </div>
+    <a href="Reserva-horario.dc.html" style="font-size: 13px; font-weight: 600; color: #9E3F1C">Cambiar</a>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <label for="tel" style="font-size: 14px; font-weight: 600">Tu celular (WhatsApp)</label>
+    <div style="display: flex; align-items: center; height: 56px; border-radius: 14px; border: 2px solid #16181D; background: #FFFFFF; overflow: hidden; box-sizing: border-box">
+      <span style="padding: 0 12px 0 16px; font-size: 16px; font-weight: 600; color: #5C5A55; border-right: 1px solid #DDD6C8">+52</span>
+      <input id="tel" type="tel" inputmode="numeric" autocomplete="tel-national" value="{{phone}}" onChange="{{onPhone}}" placeholder="10 dígitos" style="flex: 1; min-width: 0; height: 100%; border: none; outline: none; padding: 0 14px; font-size: 17px; font-weight: 500; background: transparent; color: #16181D">
+    </div>
+    <span style="font-size: 12px; color: #5C5A55">Aquí te llegan la confirmación y el recordatorio.</span>
+  </div>
+
+  <sc-if value="{{known}}" hint-placeholder-val="{{true}}">
+    <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: #16181D; color: #F4F1EA">
+      <div style="width: 40px; height: 40px; border-radius: 50%; background: #E9A55B; color: #16181D; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0">CM</div>
+      <div style="display: flex; flex-direction: column; gap: 2px; flex: 1">
+        <span style="font-weight: 600; font-size: 15px">¡Hola de nuevo, Carlos!</span>
+        <span style="font-size: 13px; color: #C9C5BC">Tu historial de 8 cortes queda ligado a esta cita.</span>
+      </div>
+    </div>
+  </sc-if>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <label for="nombre" style="font-size: 14px; font-weight: 600">Tu nombre</label>
+    <input id="nombre" type="text" autocomplete="name" value="{{name}}" onChange="{{onName}}" placeholder="Nombre y apellido" style="height: 56px; border-radius: 14px; border: 2px solid #DDD6C8; background: #FFFFFF; padding: 0 16px; font-size: 17px; font-weight: 500; color: #16181D; box-sizing: border-box; outline: none">
+  </div>
+
+  <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.4; color: #3D3B37; cursor: pointer">
+    <input type="checkbox" checked style="width: 20px; height: 20px; margin: 0; accent-color: #16181D; flex-shrink: 0">
+    <span>Acepto recibir mensajes de la barbería por WhatsApp y el <a href="#" style="font-weight: 600">aviso de privacidad</a>.</span>
+  </label>
+
+  <a href="Reserva-confirmada.dc.html" style="display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 14px; background: #16181D; color: #F4F1EA; text-decoration: none; font-weight: 600; font-size: 16px; margin-top: auto; flex-shrink: 0">Confirmar cita</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { phone: '771 555 0123', name: 'Carlos Méndez' };
+  }
+  renderVals() {
+    const digits = this.state.phone.replace(/\D/g, '');
+    const known = digits === '7715550123';
+    return {
+      phone: this.state.phone,
+      name: this.state.name,
+      known,
+      onPhone: (e) => {
+        const v = e.target.value;
+        const isKnown = v.replace(/\D/g, '') === '7715550123';
+        this.setState({ phone: v, name: isKnown ? 'Carlos Méndez' : (this.state.name === 'Carlos Méndez' ? '' : this.state.name) });
+      },
+      onName: (e) => this.setState({ name: e.target.value })
+    };
+  }
+}
+</script>
+</body>
+</html>
