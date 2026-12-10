@@ -18,7 +18,7 @@ Delivery: single local repo, commits per phase. Tests: Vitest (unit), Playwright
 - T3 (S3) Fase 3 identidad — inline — done (e2e identidad 5/5)
 - T4 (S4) Fase 4 panel — inline — done (e2e panel 7/7; cierre con 2 fotos ~3 s)
 - T5 (S5) Fase 5 ajustes — inline — done (e2e ajustes 4/4, invitación con link real)
-- T6 (S6) Fase 6 WhatsApp/n8n — inline — pending (real delivery needs Meta credentials: external)
+- T6 (S6) Fase 6 WhatsApp/n8n — inline — done in code (e2e internos 3/3; flujos importados y probados en n8n 3.5.5 con firma real); entrega real pendiente de credenciales de Meta (externo)
 - T7 (S7) Fase 7 pulido/entrega — inline — pending
 
 ## Log
