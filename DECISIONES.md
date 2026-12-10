@@ -46,3 +46,12 @@ Cada punto es una decisión que el documento del MVP dejaba abierta. Se eligió 
 33. **La nota del corte es visible para el cliente por defecto**, con una casilla para ocultarla.
 34. **Cita manual sin validar horario de la barbería**: el barbero decide (puede atender fuera de horario). Solo se valida que no se traslape con otra cita del mismo barbero. "Ahora" redondea a los 5 minutos anteriores.
 35. **Bloqueos:** el barbero solo bloquea su propio horario; el dueño puede bloquear a cualquier barbero o a toda la barbería.
+
+## Ajustes del dueño
+36. **Solo el dueño entra a Ajustes** (la pestaña ni aparece para barberos; las páginas y las acciones vuelven a validar el rol, y RLS solo deja escribir al dueño).
+37. **Horario propio del barbero = semana completa.** Si un barbero tiene horario propio, los días sin horas son días libres para él, y sus horas se cruzan con las de la barbería (nunca puede atender fuera del horario de la barbería por reserva en línea).
+38. **Guardar un horario reemplaza la semana** (borra e inserta). No es atómico; si falla a la mitad se muestra el error y basta con guardar de nuevo. Se prefirió a una función SQL por simplicidad.
+39. **Logo y fotos de barberos en el bucket público `publico`**, comprimidas en el celular a 512 px, con nombre aleatorio (sin caché vieja al cambiarlas).
+40. **Invitar barbero:** el dueño primero crea al barbero y luego le manda la invitación a su correo (`inviteUserByEmail` desde el servidor). La cuenta se liga a ese barbero; si no se puede ligar, se borra la cuenta recién creada. Las plantillas de correo usan `token_hash` para que el link funcione aunque se abra en otro navegador o celular.
+41. **Cambiar el link (slug)** se permite con aviso: el link anterior deja de funcionar.
+42. **No se borran servicios ni barberos**, se ocultan (casilla "Visible"/"Activo") para no romper el historial.
