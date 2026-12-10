@@ -12,7 +12,8 @@
     "test:integration": "vitest run --project integration",
     "test:e2e": "playwright test",
     "db:reset": "supabase db reset",
-    "nueva-barberia": "tsx scripts/nueva-barberia.ts"
+    "nueva-barberia": "tsx scripts/nueva-barberia.ts",
+    "db:types": "supabase gen types typescript --local --schema public > lib/supabase/database.types.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

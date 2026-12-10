@@ -17,3 +17,15 @@ Cada punto es una decisión que el documento del MVP dejaba abierta. Se eligió 
 10. **Fotos de placeholder del seed:** `cortes.fotos` guarda rutas `placeholder/...` que la app sirve desde `/public/placeholders`, en vez de subir archivos falsos a Storage.
 11. **Bucket público `publico`** para logos y fotos de barberos (no son datos personales de clientes).
 12. **Un usuario pertenece a una sola barbería** (`miembros.user_id` único).
+
+## Reserva del cliente
+13. **El flujo de 3 pasos guarda su estado en la URL** (`?servicio=&barbero=&inicio=`). Así se puede regresar, compartir o recargar sin perder nada, y no hace falta estado en el servidor.
+14. **Horario propio del barbero:** si un barbero tiene filas en `horarios`, solo trabaja los días que aparecen ahí (intersectadas con la barbería). Si no tiene ninguna, sigue el horario de la barbería.
+15. **Sin día elegido, el paso 2 salta al primer día abierto con lugares libres** (de noche, "hoy" ya no tiene horarios).
+16. **La sesión ligera recuerda las citas reservadas desde ese dispositivo** (`citas` dentro del JWT). Con sesión ligera solo se pueden ver y administrar esas citas; así, quien reserva con un número ajeno no ve las demás citas del dueño real.
+17. **"¡Hola de nuevo!" solo devuelve el primer nombre y el número de cortes**, con rate limit por IP, para no exponer datos completos a quien teclea números al azar. El nombre de un cliente existente nunca se sobrescribe desde el formulario público.
+18. **Reprogramar es un solo `UPDATE`** del rango y barbero: la restricción de exclusión lo valida de forma atómica, sin cancelar y recrear.
+19. **Cancelar o reprogramar en línea respeta `cancelacion_limite_horas`**; dentro de ese plazo se pide llamar a la barbería.
+20. **Los magic links se pueden reutilizar hasta que vencen** (7 días): cada mensaje trae uno y el cliente suele tocar mensajes viejos. `usado_en` registra el primer uso.
+21. **Rate limit con `RATE_LIMIT=off`** solo fuera de producción, para que las pruebas e2e (que comparten IP) no se bloqueen. Si la base falla al consultar el límite, se permite la acción y se registra el error.
+22. **El código OTP se guarda como HMAC con `SESSION_SECRET`**, no como hash simple: con 6 dígitos, un hash sin llave se revierte por fuerza bruta si se filtra la tabla.

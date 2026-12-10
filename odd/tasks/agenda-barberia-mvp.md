@@ -13,8 +13,8 @@ Delivery: single local repo, commits per phase. Tests: Vitest (unit), Playwright
 - Full detail: every section of `PROMPT-agenda-barberias.md` (read it whole). Visual reference: `docs/diseno/*.dc.html`.
 
 ## Tasks
-- T1 (S1) Fase 1 base — inline — pending
-- T2 (S2) Fase 2 reserva — inline — pending
+- T1 (S1) Fase 1 base — inline — done (6ec190f area; RLS test 4/4)
+- T2 (S2) Fase 2 reserva — inline — done (unit 43, integration 7, e2e 6)
 - T3 (S3) Fase 3 identidad — inline — pending
 - T4 (S4) Fase 4 panel — inline — pending
 - T5 (S5) Fase 5 ajustes — inline — pending
