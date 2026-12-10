@@ -5,7 +5,13 @@ import { barberiaPorSlug } from "@/lib/datos/barberia";
 export async function generateMetadata({ params }: LayoutProps<"/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const barberia = await barberiaPorSlug(slug);
-  return barberia ? { title: { default: barberia.nombre, template: `%s · ${barberia.nombre}` } } : {};
+  return barberia
+    ? {
+        title: { default: barberia.nombre, template: `%s · ${barberia.nombre}` },
+        manifest: `/${slug}/manifest.webmanifest`,
+        appleWebApp: { capable: true, title: barberia.nombre, statusBarStyle: "default" },
+      }
+    : {};
 }
 
 export default async function LayoutCliente({ children, params }: LayoutProps<"/[slug]">) {

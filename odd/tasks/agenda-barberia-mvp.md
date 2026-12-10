@@ -19,7 +19,7 @@ Delivery: single local repo, commits per phase. Tests: Vitest (unit), Playwright
 - T4 (S4) Fase 4 panel — inline — done (e2e panel 7/7; cierre con 2 fotos ~3 s)
 - T5 (S5) Fase 5 ajustes — inline — done (e2e ajustes 4/4, invitación con link real)
 - T6 (S6) Fase 6 WhatsApp/n8n — inline — done in code (e2e internos 3/3; flujos importados y probados en n8n 3.5.5 con firma real); entrega real pendiente de credenciales de Meta (externo)
-- T7 (S7) Fase 7 pulido/entrega — inline — pending
+- T7 (S7) Fase 7 pulido/entrega — inline — done (Lighthouse móvil cliente: rendimiento 90–99, accesibilidad 100; e2e estados 3/3; CI escrito, no ejecutado en GitHub)
 
 ## Log
 - L1 (2026-12-09): "genera el proyecto descrito en @PROMPT-agenda-barberias.md tambien ya tienes cargado el artifact del diseño, si necesitas algo dime"

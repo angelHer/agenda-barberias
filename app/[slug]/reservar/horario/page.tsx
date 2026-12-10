@@ -135,7 +135,7 @@ export default async function ElegirHorario({ params, searchParams }: PageProps<
             const activo = d.fecha === fecha;
             const clase = `flex h-16 w-[52px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl border-2 ${
               !d.abierto
-                ? "border-dashed border-line text-[#8A867E]"
+                ? "border-dashed border-line text-muted"
                 : activo
                   ? "border-ink bg-ink text-bone"
                   : "border-line bg-surface"

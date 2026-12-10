@@ -65,3 +65,9 @@ Cada punto es una decisión que el documento del MVP dejaba abierta. Se eligió 
 48. **Reprogramación usa la plantilla `confirmacion_cita`** (la especificación no pide una plantilla aparte). El texto de consola es el mismo para que el modo desarrollo refleje producción.
 49. **Configuración de n8n por variables de entorno** (`$env`), con `N8N_BLOCK_ENV_ACCESS_IN_NODE=false`. Se eligió por ser más fácil de importar y desplegar que crear credenciales a mano.
 50. **El webhook de Meta no valida `X-Hub-Signature-256`** todavía (n8n no expone el cuerpo crudo sin configuración extra). El riesgo es bajo: para cancelar hay que conocer el id de la cita y el celular del cliente. Queda en pendientes.
+
+## Pulido y entrega
+51. **Un manifest por barbería** (`/<slug>/manifest.webmanifest`): el cliente que "agrega a la pantalla de inicio" abre directo su barbería. El panel tiene el suyo con inicio en `/app`. No hay soporte offline (la especificación no lo pide); sin conexión aparece un aviso fijo.
+52. **Íconos generados por script** (`scripts/generar-iconos.mjs`, con sharp) a partir del ícono de tijeras, para poder regenerarlos con otra marca.
+53. **El script `nueva-barberia` copia servicios, horario y etiquetas del demo** y crea al dueño también como barbero (en barberías chicas el dueño corta). Si algo falla, borra lo creado.
+54. **CI en GitHub Actions** con Supabase local en Docker: lint, tipos, unitarias, integración y e2e.
