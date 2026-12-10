@@ -13,6 +13,8 @@ export type CitaAgenda = {
   estado: EstadoCita;
   /** First visit: the client has no attended appointment before this one. */
   nuevo: boolean;
+  /** Tapped "Confirmo" on the WhatsApp reminder. */
+  confirmo?: boolean;
 };
 
 export type BloqueoAgenda = { id: string; inicio: Date; fin: Date; motivo: string };

@@ -67,14 +67,14 @@ isOneToOne: false
                   ]
                 },"citas": {
                   Row: {
-                    "barberia_id": string,"barbero_id": string,"cancelada_en": string | null,"cancelada_por": string | null,"cliente_id": string,"creado_en": string,"estado": Database["public"]['Enums']["estado_cita"],"id": string,"origen": Database["public"]['Enums']["origen_cita"],"precio_centavos": number,"rango": unknown,"recordatorio_enviado_en": string | null,"servicio_id": string
+                    "barberia_id": string,"barbero_id": string,"cancelada_en": string | null,"cancelada_por": string | null,"cliente_confirmo_en": string | null,"cliente_id": string,"creado_en": string,"estado": Database["public"]['Enums']["estado_cita"],"id": string,"origen": Database["public"]['Enums']["origen_cita"],"precio_centavos": number,"rango": unknown,"recordatorio_enviado_en": string | null,"servicio_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "barberia_id": string,"barbero_id": string,"cancelada_en"?: string | null,"cancelada_por"?: string | null,"cliente_id": string,"creado_en"?: string,"estado"?: Database["public"]['Enums']["estado_cita"],"id"?: string,"origen"?: Database["public"]['Enums']["origen_cita"],"precio_centavos": number,"rango": unknown,"recordatorio_enviado_en"?: string | null,"servicio_id": string
+                    "barberia_id": string,"barbero_id": string,"cancelada_en"?: string | null,"cancelada_por"?: string | null,"cliente_confirmo_en"?: string | null,"cliente_id": string,"creado_en"?: string,"estado"?: Database["public"]['Enums']["estado_cita"],"id"?: string,"origen"?: Database["public"]['Enums']["origen_cita"],"precio_centavos": number,"rango": unknown,"recordatorio_enviado_en"?: string | null,"servicio_id": string
                   }
                   Update: {
-                    "barberia_id"?: string,"barbero_id"?: string,"cancelada_en"?: string | null,"cancelada_por"?: string | null,"cliente_id"?: string,"creado_en"?: string,"estado"?: Database["public"]['Enums']["estado_cita"],"id"?: string,"origen"?: Database["public"]['Enums']["origen_cita"],"precio_centavos"?: number,"rango"?: unknown,"recordatorio_enviado_en"?: string | null,"servicio_id"?: string
+                    "barberia_id"?: string,"barbero_id"?: string,"cancelada_en"?: string | null,"cancelada_por"?: string | null,"cliente_confirmo_en"?: string | null,"cliente_id"?: string,"creado_en"?: string,"estado"?: Database["public"]['Enums']["estado_cita"],"id"?: string,"origen"?: Database["public"]['Enums']["origen_cita"],"precio_centavos"?: number,"rango"?: unknown,"recordatorio_enviado_en"?: string | null,"servicio_id"?: string
                   }
                   Relationships: [
                     {

@@ -18,11 +18,10 @@ export function textoMensaje(p: PayloadMensaje): string {
     case "otp":
       return `${p.codigo} es tu código de verificación. Por tu seguridad, no lo compartas.`;
     case "confirmacion":
+    case "reprogramacion": // In WhatsApp both use the confirmacion_cita template.
       return `Hola ${nombre}, tu cita en ${p.barberia.nombre} quedó confirmada: ${c?.fecha} a las ${c?.hora} con ${c?.barbero}. Para cambiarla o cancelarla toca el botón.${p.link ? `\n${p.link}` : ""}`;
     case "recordatorio":
       return `Hola ${nombre}, te recordamos tu cita en ${p.barberia.nombre} mañana ${c?.fecha} a las ${c?.hora} con ${c?.barbero}. ¿Nos confirmas?\n[Confirmo] [Cancelar]${p.link ? `\n${p.link}` : ""}`;
-    case "reprogramacion":
-      return `Hola ${nombre}, cambiamos tu cita en ${p.barberia.nombre}: ahora es el ${c?.fecha} a las ${c?.hora} con ${c?.barbero}.${p.link ? `\n${p.link}` : ""}`;
     case "cancelacion":
       return `Hola ${nombre}, tu cita en ${p.barberia.nombre} del ${c?.fecha} a las ${c?.hora} quedó cancelada. Cuando quieras, reserva otra.${p.link ? `\n${p.link}` : ""}`;
   }

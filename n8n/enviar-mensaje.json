@@ -1,0 +1,262 @@
+{
+  "name": "Agenda · enviar-mensaje",
+  "nodes": [
+    {
+      "id": "7820f7a7-1cf4-46f8-9dfc-a16925b8cf68",
+      "name": "Nota",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        -260
+      ],
+      "parameters": {
+        "content": "## Enviar mensaje\nLa app llama `POST {N8N_WEBHOOK_URL}/enviar` con `X-Firma`.\nSe valida la firma, se arma la plantilla y se manda por WhatsApp Cloud API.\n\nVariables: `N8N_SHARED_SECRET`, `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`.",
+        "height": 260,
+        "width": 420
+      }
+    },
+    {
+      "id": "246653ca-369b-49f4-9eef-9eb49775d35d",
+      "name": "Webhook enviar",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "enviar",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "d61781c7-fea2-4581-81d6-da84ef39570a"
+    },
+    {
+      "id": "a590e38a-f8f4-48f2-a29a-52037b096002",
+      "name": "Calcular firma",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "action": "hmac",
+        "type": "SHA256",
+        "value": "={{ JSON.stringify($json.body) }}",
+        "dataPropertyName": "firma_esperada",
+        "secret": "={{ $env.N8N_SHARED_SECRET }}",
+        "encoding": "hex"
+      }
+    },
+    {
+      "id": "ef742c78-1781-4849-9623-f9c369e39b3f",
+      "name": "¿Firma válida?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "2c41ad12-24dd-44f5-aa5a-dd8cb807d694",
+              "leftValue": "={{ $json.firma_esperada }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "={{ $json.headers['x-firma'] }}"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "4999f4b2-8b35-49b8-b875-7402fe6df45f",
+      "name": "Elegir plantilla",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        -100
+      ],
+      "parameters": {
+        "jsCode": "// Maps the app payload to an approved WhatsApp template (see docs/plantillas-whatsapp.md).\nconst p = $json.body;\nconst texto = (t) => ({ type: 'text', text: String(t ?? '') });\nconst sufijo = (url) => String(url ?? '').replace(/^https?:\\/\\/[^/]+\\//, '');\nconst nombre = String(p.cliente?.nombre ?? '').split(' ')[0];\nconst c = p.cita ?? {};\nlet name, components;\nswitch (p.tipo) {\n  case 'otp':\n    name = 'codigo_verificacion';\n    components = [\n      { type: 'body', parameters: [texto(p.codigo)] },\n      { type: 'button', sub_type: 'url', index: '0', parameters: [texto(p.codigo)] },\n    ];\n    break;\n  case 'confirmacion':\n  case 'reprogramacion':\n    name = 'confirmacion_cita';\n    components = [\n      { type: 'body', parameters: [texto(nombre), texto(p.barberia.nombre), texto(c.fecha), texto(c.hora), texto(c.barbero)] },\n      { type: 'button', sub_type: 'url', index: '0', parameters: [texto(sufijo(p.link))] },\n    ];\n    break;\n  case 'recordatorio':\n    name = 'recordatorio_cita';\n    components = [\n      { type: 'body', parameters: [texto(nombre), texto(p.barberia.nombre), texto(c.fecha), texto(c.hora), texto(c.barbero)] },\n      { type: 'button', sub_type: 'quick_reply', index: '0', parameters: [{ type: 'payload', payload: `CONFIRMO:${c.id}` }] },\n      { type: 'button', sub_type: 'quick_reply', index: '1', parameters: [{ type: 'payload', payload: `CANCELAR:${c.id}` }] },\n      { type: 'button', sub_type: 'url', index: '2', parameters: [texto(sufijo(p.link))] },\n    ];\n    break;\n  case 'cancelacion':\n    name = 'cita_cancelada';\n    components = [\n      { type: 'body', parameters: [texto(nombre), texto(p.barberia.nombre), texto(c.fecha), texto(c.hora)] },\n      { type: 'button', sub_type: 'url', index: '0', parameters: [texto(p.barberia.slug)] },\n    ];\n    break;\n  default:\n    throw new Error(`Tipo de mensaje desconocido: ${p.tipo}`);\n}\nreturn [{ json: { mensaje: {\n  messaging_product: 'whatsapp',\n  to: String(p.cliente.telefono).replace(/\\D/g, ''),\n  type: 'template',\n  template: { name, language: { code: 'es_MX' }, components },\n} } }];"
+      }
+    },
+    {
+      "id": "1bf961d3-7835-4051-9c28-132668b8a226",
+      "name": "WhatsApp Cloud API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        -100
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $env.WHATSAPP_PHONE_NUMBER_ID }}/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.WHATSAPP_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.mensaje) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "3ea5818b-b4a8-4a18-94d8-07f772727014",
+      "name": "Responder enviado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        -200
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, wa_message_id: $json.messages?.[0]?.id ?? null }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "b3154bad-a27b-4a19-b502-85ab23a1247a",
+      "name": "Responder error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, error: $json.error?.message ?? 'WhatsApp rechazó el mensaje' }) }}",
+        "options": {
+          "responseCode": 502
+        }
+      }
+    },
+    {
+      "id": "019947be-a3bc-47b6-9752-3686447537a5",
+      "name": "Firma inválida",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        120
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, error: 'firma inválida' }) }}",
+        "options": {
+          "responseCode": 401
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook enviar": {
+      "main": [
+        [
+          {
+            "node": "Calcular firma",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calcular firma": {
+      "main": [
+        [
+          {
+            "node": "¿Firma válida?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Firma válida?": {
+      "main": [
+        [
+          {
+            "node": "Elegir plantilla",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Firma inválida",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Elegir plantilla": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp Cloud API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Cloud API": {
+      "main": [
+        [
+          {
+            "node": "Responder enviado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "id": "dae91d19fbd45dbb"
+}

@@ -19,10 +19,10 @@ export type CitaDetalle = {
   precioCentavos: number;
 };
 
-const SELECT_CITA =
+export const SELECT_CITA =
   "id,cliente_id,barbero_id,servicio_id,rango,estado,precio_centavos, cliente:clientes(nombre,telefono_e164), servicio:servicios(nombre,duracion_min), barbero:barberos(nombre)";
 
-type FilaCita = {
+export type FilaCita = {
   id: string;
   cliente_id: string;
   barbero_id: string;
@@ -35,7 +35,7 @@ type FilaCita = {
   barbero: { nombre: string } | null;
 };
 
-function aDetalle(f: FilaCita): CitaDetalle {
+export function aDetalle(f: FilaCita): CitaDetalle {
   const { inicio, fin } = parsearRango(f.rango as string);
   return {
     id: f.id,

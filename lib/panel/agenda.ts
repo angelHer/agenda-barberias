@@ -19,6 +19,7 @@ type FilaCita = {
   barbero_id: string;
   rango: unknown;
   estado: EstadoCita;
+  cliente_confirmo_en: string | null;
   cliente: { nombre: string } | null;
   servicio: { nombre: string; duracion_min: number } | null;
   barbero: { nombre: string } | null;
@@ -48,7 +49,7 @@ export async function barberosDelPanel(db: Db, barberiaId: string): Promise<Barb
 async function citasEnRango(db: Db, barberiaId: string, inicio: Date, fin: Date, barberoId: string): Promise<CitaAgenda[]> {
   let q = db
     .from("citas")
-    .select("id,cliente_id,barbero_id,rango,estado, cliente:clientes(nombre), servicio:servicios(nombre,duracion_min), barbero:barberos(nombre)")
+    .select("id,cliente_id,barbero_id,rango,estado,cliente_confirmo_en, cliente:clientes(nombre), servicio:servicios(nombre,duracion_min), barbero:barberos(nombre)")
     .eq("barberia_id", barberiaId)
     .overlaps("rango", rangoPg(inicio, fin))
     .neq("estado", "cancelada")
@@ -89,6 +90,7 @@ async function citasEnRango(db: Db, barberiaId: string, inicio: Date, fin: Date,
       fin: f2,
       estado: f.estado,
       nuevo: !primera || primera >= ini,
+      confirmo: Boolean(f.cliente_confirmo_en),
     };
   });
 }

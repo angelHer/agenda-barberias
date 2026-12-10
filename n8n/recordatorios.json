@@ -1,0 +1,371 @@
+{
+  "name": "Agenda · recordatorios",
+  "nodes": [
+    {
+      "id": "5d9dc4be-519d-4201-90b3-8adee5b3a04f",
+      "name": "Nota",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        -260
+      ],
+      "parameters": {
+        "content": "## Recordatorios\nCada 15 minutos pide a la app las citas que empiezan en 23–25 horas, manda el recordatorio con el flujo *enviar-mensaje* y avisa a la app si salió.\n\nVariables: `APP_URL`, `N8N_WEBHOOK_URL`, `N8N_SHARED_SECRET`.",
+        "height": 260,
+        "width": 420
+      }
+    },
+    {
+      "id": "a186ce57-e989-4fb4-a4ef-eea554891168",
+      "name": "Cada 15 minutos",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "16d9606c-2441-4b25-8672-2db7d9f814a7",
+      "name": "Marca de tiempo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return [{ json: { ts: String(Math.floor(Date.now() / 1000)) } }];"
+      }
+    },
+    {
+      "id": "53fc9403-9d26-4451-ba9d-2f332328fae1",
+      "name": "Firmar consulta",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "action": "hmac",
+        "type": "SHA256",
+        "value": "={{ $json.ts }}",
+        "dataPropertyName": "firma",
+        "secret": "={{ $env.N8N_SHARED_SECRET }}",
+        "encoding": "hex"
+      }
+    },
+    {
+      "id": "b30b0ed1-8b05-47d7-852f-70f8d30501a7",
+      "name": "Pedir pendientes",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.APP_URL }}/api/internal/recordatorios-pendientes?ts={{ $json.ts }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Firma",
+              "value": "={{ $json.firma }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          },
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "203d3200-c009-4b7d-8b9b-f8fd660f9aad",
+      "name": "Uno por cita",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "fieldToSplitOut": "recordatorios",
+        "options": {}
+      }
+    },
+    {
+      "id": "e99852ae-1e31-4b3b-8d44-12dcd4b8619b",
+      "name": "Cuerpo del envío",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return { json: { cita_id: $json.cita_id, cuerpo: JSON.stringify($json.payload) } };",
+        "mode": "runOnceForEachItem"
+      }
+    },
+    {
+      "id": "d316cc7f-978e-451d-bb5d-dd28ffe6fa49",
+      "name": "Firmar envío",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "action": "hmac",
+        "type": "SHA256",
+        "value": "={{ $json.cuerpo }}",
+        "dataPropertyName": "firma",
+        "secret": "={{ $env.N8N_SHARED_SECRET }}",
+        "encoding": "hex"
+      }
+    },
+    {
+      "id": "bc2122b1-7093-4344-9aa6-0fcee40ebc45",
+      "name": "Enviar recordatorio",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.N8N_WEBHOOK_URL }}/enviar",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Firma",
+              "value": "={{ $json.firma }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          },
+          "timeout": 15000
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.cuerpo }}"
+      }
+    },
+    {
+      "id": "cecee540-39ed-4d83-a67b-d12015fddbb6",
+      "name": "Cuerpo de la marca",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return { json: { cuerpo: JSON.stringify({ cita_id: $('Cuerpo del envío').item.json.cita_id, ok: $json.ok === true, wa_message_id: $json.wa_message_id ?? null, error: $json.ok === true ? null : String($json.error ?? 'sin respuesta') }) } };",
+        "mode": "runOnceForEachItem"
+      }
+    },
+    {
+      "id": "2babacd3-32fd-4e3f-bb94-65678fc29ee8",
+      "name": "Firmar marca",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "action": "hmac",
+        "type": "SHA256",
+        "value": "={{ $json.cuerpo }}",
+        "dataPropertyName": "firma",
+        "secret": "={{ $env.N8N_SHARED_SECRET }}",
+        "encoding": "hex"
+      }
+    },
+    {
+      "id": "ce39bab7-72c2-4c85-8b75-07474bd83c63",
+      "name": "Marcar enviado",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.APP_URL }}/api/internal/marcar-enviado",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Firma",
+              "value": "={{ $json.firma }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          },
+          "timeout": 15000
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.cuerpo }}"
+      }
+    }
+  ],
+  "connections": {
+    "Cada 15 minutos": {
+      "main": [
+        [
+          {
+            "node": "Marca de tiempo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marca de tiempo": {
+      "main": [
+        [
+          {
+            "node": "Firmar consulta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Firmar consulta": {
+      "main": [
+        [
+          {
+            "node": "Pedir pendientes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pedir pendientes": {
+      "main": [
+        [
+          {
+            "node": "Uno por cita",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Uno por cita": {
+      "main": [
+        [
+          {
+            "node": "Cuerpo del envío",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cuerpo del envío": {
+      "main": [
+        [
+          {
+            "node": "Firmar envío",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Firmar envío": {
+      "main": [
+        [
+          {
+            "node": "Enviar recordatorio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar recordatorio": {
+      "main": [
+        [
+          {
+            "node": "Cuerpo de la marca",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cuerpo de la marca": {
+      "main": [
+        [
+          {
+            "node": "Firmar marca",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Firmar marca": {
+      "main": [
+        [
+          {
+            "node": "Marcar enviado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "id": "357fe2a7ac965a5b"
+}

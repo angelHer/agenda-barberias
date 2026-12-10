@@ -55,3 +55,13 @@ Cada punto es una decisión que el documento del MVP dejaba abierta. Se eligió 
 40. **Invitar barbero:** el dueño primero crea al barbero y luego le manda la invitación a su correo (`inviteUserByEmail` desde el servidor). La cuenta se liga a ese barbero; si no se puede ligar, se borra la cuenta recién creada. Las plantillas de correo usan `token_hash` para que el link funcione aunque se abra en otro navegador o celular.
 41. **Cambiar el link (slug)** se permite con aviso: el link anterior deja de funcionar.
 42. **No se borran servicios ni barberos**, se ocultan (casilla "Visible"/"Activo") para no romper el historial.
+
+## WhatsApp y n8n
+43. **Firma de los GET internos:** un GET no tiene cuerpo, así que n8n manda `?ts=<segundos unix>` y `X-Firma` = HMAC del `ts`. La app rechaza firmas de más de 5 minutos (evita que una firma filtrada sirva para siempre). Los POST firman el cuerpo exacto, como pide la especificación.
+44. **n8n valida la firma recalculando `JSON.stringify(body)`.** La app manda `JSON.stringify(payload)` sin espacios, así que el texto coincide. Se usa el nodo *Crypto* de n8n (no hace falta habilitar módulos de Node en los nodos Code).
+45. **`recordatorios-pendientes` regresa el mensaje ya armado** (con un magic link nuevo por cita), y n8n lo manda a su propio webhook `enviar` para no duplicar la lógica de plantillas.
+46. **Los botones del recordatorio llevan el id de la cita** (`CONFIRMO:<id>` / `CANCELAR:<id>`). La app solo acepta la respuesta si el celular que contesta es el del cliente de esa cita (compara los últimos 10 dígitos porque WhatsApp a veces manda el "521" heredado).
+47. **"Confirmo" no cambia el estado** (la cita ya está confirmada): guarda `cliente_confirmo_en` y la agenda muestra una palomita verde. **"Cancelar" respeta el límite de cancelación**; si ya pasó, no cancela y se le contesta al cliente que llame a la barbería.
+48. **Reprogramación usa la plantilla `confirmacion_cita`** (la especificación no pide una plantilla aparte). El texto de consola es el mismo para que el modo desarrollo refleje producción.
+49. **Configuración de n8n por variables de entorno** (`$env`), con `N8N_BLOCK_ENV_ACCESS_IN_NODE=false`. Se eligió por ser más fácil de importar y desplegar que crear credenciales a mano.
+50. **El webhook de Meta no valida `X-Hub-Signature-256`** todavía (n8n no expone el cuerpo crudo sin configuración extra). El riesgo es bajo: para cancelar hay que conocer el id de la cita y el celular del cliente. Queda en pendientes.

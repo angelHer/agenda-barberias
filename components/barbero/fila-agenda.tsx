@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { formatInTimeZone } from "date-fns-tz";
+import { CheckCheck } from "lucide-react";
 import { hora, horaCorta } from "@/lib/fechas";
 import type { Etiqueta, Fila } from "@/lib/panel/linea-tiempo";
 
@@ -57,7 +58,12 @@ function TarjetaCita({ fila }: { fila: Extract<Fila, { tipo: "cita" }> }) {
       className={`${tarjeta} ${enCurso ? "border-2 border-amber bg-[#2B2418]" : cerrada ? "bg-[#181A1F] opacity-80" : "bg-night-card"}`}
     >
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="truncate text-[15px] font-semibold">{cita.cliente}</span>
+        <span className="flex items-center gap-1.5 truncate text-[15px] font-semibold">
+          {cita.cliente}
+          {cita.confirmo && !cerrada && (
+            <CheckCheck size={15} className="shrink-0 text-[#9FD8B0]" aria-label="Confirmó por WhatsApp" role="img" />
+          )}
+        </span>
         <span className="truncate text-[13px] text-night-muted">
           {cita.servicio} · {cita.duracionMin} min{cita.barbero ? ` · ${cita.barbero}` : ""}
         </span>

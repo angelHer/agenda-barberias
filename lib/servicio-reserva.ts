@@ -127,9 +127,10 @@ export async function reprogramar(p: {
 }
 
 /** Builds and sends an appointment message with a fresh magic link. */
-export async function notificarCita(tipo: TipoMensaje, barberia: Barberia, cita: CitaDetalle): Promise<PayloadMensaje> {
+/** Builds the message for an appointment, with a fresh magic link to manage it. */
+export async function payloadCita(tipo: TipoMensaje, barberia: Barberia, cita: CitaDetalle): Promise<PayloadMensaje> {
   const link = await crearMagicLink({ barberiaId: barberia.id, slug: barberia.slug, clienteId: cita.clienteId, citaId: cita.id });
-  const payload: PayloadMensaje = {
+  return {
     tipo,
     barberia: { nombre: barberia.nombre, slug: barberia.slug, telefono: barberia.telefono },
     cliente: { nombre: cita.cliente, telefono: cita.telefono },
@@ -142,6 +143,10 @@ export async function notificarCita(tipo: TipoMensaje, barberia: Barberia, cita:
     },
     link,
   };
+}
+
+export async function notificarCita(tipo: TipoMensaje, barberia: Barberia, cita: CitaDetalle): Promise<PayloadMensaje> {
+  const payload = await payloadCita(tipo, barberia, cita);
   await enviarMensaje(payload, { barberiaId: barberia.id, clienteId: cita.clienteId, citaId: cita.id });
   return payload;
 }

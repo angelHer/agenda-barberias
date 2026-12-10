@@ -1,0 +1,344 @@
+{
+  "name": "Agenda · entrantes",
+  "nodes": [
+    {
+      "id": "ef791ff2-6ef8-4e8f-8131-67f75c0830f6",
+      "name": "Nota",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        -260
+      ],
+      "parameters": {
+        "content": "## Entrantes\nWebhook de Meta (`/webhook/whatsapp`). El GET responde la verificación del endpoint; el POST toma los toques de botón \"Confirmo\" o \"Cancelar\" y avisa a la app, que actualiza la cita.\n\nVariables: `APP_URL`, `N8N_SHARED_SECRET`, `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_VERIFY_TOKEN`.",
+        "height": 260,
+        "width": 420
+      }
+    },
+    {
+      "id": "fbcf3e50-f323-4ed1-8525-fe33d3e23043",
+      "name": "Verificación de Meta",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        -200
+      ],
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "whatsapp",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "5f518c71-d1e7-459a-b8f8-105ef5d1e459"
+    },
+    {
+      "id": "9e37e208-1400-4f96-bd1b-f5ea91c8b9a3",
+      "name": "¿Token correcto?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        220,
+        -200
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "542a9dff-1ca0-454a-ba96-3754e12f24aa",
+              "leftValue": "={{ $json.query['hub.verify_token'] }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "={{ $env.WHATSAPP_VERIFY_TOKEN }}"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "347405ee-fb06-4bbd-ba79-be1f3668c393",
+      "name": "Responder reto",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        -280
+      ],
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.query['hub.challenge'] }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "63850543-26c5-40ed-921e-32cb1895cb3b",
+      "name": "Rechazar",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        -120
+      ],
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "Token inválido",
+        "options": {
+          "responseCode": 403
+        }
+      }
+    },
+    {
+      "id": "5c480a29-b922-4a6a-910a-7a52a4b09c5b",
+      "name": "Mensajes de Meta",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        100
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "whatsapp",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "webhookId": "a46e4574-ba84-4157-853b-4fbc193219b3"
+    },
+    {
+      "id": "90ac984f-ed4d-4358-a386-7094f1ab2784",
+      "name": "Solo botones",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        100
+      ],
+      "parameters": {
+        "jsCode": "// Keeps only quick-reply taps (template buttons) from Meta's webhook payload.\nconst salida = [];\nfor (const item of $input.all()) {\n  for (const entry of item.json.body?.entry ?? []) {\n    for (const change of entry.changes ?? []) {\n      for (const m of change.value?.messages ?? []) {\n        const payload = m.type === 'button' ? m.button?.payload : m.type === 'interactive' ? m.interactive?.button_reply?.id : null;\n        if (payload) salida.push({ json: { telefono: m.from, cuerpo: JSON.stringify({ payload, telefono: m.from, wa_message_id: m.id }) } });\n      }\n    }\n  }\n}\nreturn salida;"
+      }
+    },
+    {
+      "id": "6ffa54a4-1763-48d7-9059-13113557b4fc",
+      "name": "Firmar respuesta",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        440,
+        100
+      ],
+      "parameters": {
+        "action": "hmac",
+        "type": "SHA256",
+        "value": "={{ $json.cuerpo }}",
+        "dataPropertyName": "firma",
+        "secret": "={{ $env.N8N_SHARED_SECRET }}",
+        "encoding": "hex"
+      }
+    },
+    {
+      "id": "1c1e5584-5b67-46a3-af3c-496b5ba749fe",
+      "name": "Avisar a la app",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        100
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.APP_URL }}/api/internal/respuesta-cliente",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Firma",
+              "value": "={{ $json.firma }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          },
+          "timeout": 15000
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.cuerpo }}"
+      }
+    },
+    {
+      "id": "fa2b07f9-91cf-459c-851d-112494e147fd",
+      "name": "¿Hay que contestar?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        880,
+        100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "707144b3-85fe-4b79-8577-9b198cc166c8",
+              "leftValue": "={{ $json.respuesta ?? '' }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b811f3dc-7f77-49e9-abc9-87ca21303638",
+      "name": "Contestar al cliente",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        40
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $env.WHATSAPP_PHONE_NUMBER_ID }}/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.WHATSAPP_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: $('Solo botones').item.json.telefono, type: 'text', text: { body: $json.respuesta } }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Verificación de Meta": {
+      "main": [
+        [
+          {
+            "node": "¿Token correcto?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Token correcto?": {
+      "main": [
+        [
+          {
+            "node": "Responder reto",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Rechazar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mensajes de Meta": {
+      "main": [
+        [
+          {
+            "node": "Solo botones",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Solo botones": {
+      "main": [
+        [
+          {
+            "node": "Firmar respuesta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Firmar respuesta": {
+      "main": [
+        [
+          {
+            "node": "Avisar a la app",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Avisar a la app": {
+      "main": [
+        [
+          {
+            "node": "¿Hay que contestar?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Hay que contestar?": {
+      "main": [
+        [
+          {
+            "node": "Contestar al cliente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "id": "a8f9bc8f76d25476"
+}
