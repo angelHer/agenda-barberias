@@ -29,3 +29,15 @@ export async function reservarRapido(page: Page, nombre = "Cliente Prueba"): Pro
   await expect(page.getByRole("heading", { name: /Tu lugar está apartado/ })).toBeVisible();
   return telefono;
 }
+
+/** Requests an OTP for a phone on the verification screen and returns the code from the dev inbox. */
+export async function pedirCodigo(page: Page, telefono10: string): Promise<string> {
+  await page.getByLabel("Tu celular (WhatsApp)").fill(telefono10);
+  await page.getByRole("button", { name: "Mandarme el código" }).click();
+  await expect(page.getByText("Código de 6 dígitos")).toBeVisible();
+  const bandeja = await page.context().newPage();
+  const { codigo } = await ultimoMensaje(bandeja, "otp", `+52${telefono10}`);
+  await bandeja.close();
+  if (!codigo) throw new Error("No llegó el código");
+  return codigo;
+}

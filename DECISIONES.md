@@ -29,3 +29,9 @@ Cada punto es una decisión que el documento del MVP dejaba abierta. Se eligió 
 20. **Los magic links se pueden reutilizar hasta que vencen** (7 días): cada mensaje trae uno y el cliente suele tocar mensajes viejos. `usado_en` registra el primer uso.
 21. **Rate limit con `RATE_LIMIT=off`** solo fuera de producción, para que las pruebas e2e (que comparten IP) no se bloqueen. Si la base falla al consultar el límite, se permite la acción y se registra el error.
 22. **El código OTP se guarda como HMAC con `SESSION_SECRET`**, no como hash simple: con 6 dígitos, un hash sin llave se revierte por fuerza bruta si se filtra la tabla.
+
+## Identidad del cliente
+23. **Pedir código para un número que no es cliente responde igual pero no manda nada.** Así el formulario no sirve para mandar WhatsApp a cualquiera ni para averiguar quién es cliente.
+24. **Con sesión ligera, la pantalla de verificación manda el código en cuanto abre** (como en el diseño aprobado). Sin sesión, primero pide el número.
+25. **Se agregó `/[slug]/mis-citas`** para el botón "Mis citas" de la barra inferior: con sesión verificada muestra todas las citas próximas; con sesión ligera, solo las reservadas desde ese dispositivo.
+26. **Cada intento de código cuenta aunque falle la validación de formato del lado del servidor no llega a la base**; solo los intentos de 6 dígitos consumen uno de los 5 intentos.
