@@ -16,7 +16,7 @@ Delivery: single local repo, commits per phase. Tests: Vitest (unit), Playwright
 - T1 (S1) Fase 1 base — inline — done (6ec190f area; RLS test 4/4)
 - T2 (S2) Fase 2 reserva — inline — done (unit 43, integration 7, e2e 6)
 - T3 (S3) Fase 3 identidad — inline — done (e2e identidad 5/5)
-- T4 (S4) Fase 4 panel — inline — pending
+- T4 (S4) Fase 4 panel — inline — done (e2e panel 7/7; cierre con 2 fotos ~3 s)
 - T5 (S5) Fase 5 ajustes — inline — pending
 - T6 (S6) Fase 6 WhatsApp/n8n — inline — pending (real delivery needs Meta credentials: external)
 - T7 (S7) Fase 7 pulido/entrega — inline — pending

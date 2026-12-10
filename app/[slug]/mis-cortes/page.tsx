@@ -11,6 +11,7 @@ import { barberiaOFallar } from "@/lib/datos/barberia";
 import { fechaCompleta } from "@/lib/fechas";
 import { contarVisitas, historialCortes } from "@/lib/historial";
 import { leerSesion } from "@/lib/sesion-cliente";
+import { supabaseAdmin } from "@/lib/supabase/admin";
 
 export const metadata = { title: "Mis cortes" };
 
@@ -23,7 +24,7 @@ export default async function MisCortes({ params }: PageProps<"/[slug]/mis-corte
 
   const [cliente, cortes, visitas, citas] = await Promise.all([
     clientePorId(barberia.id, sesion.clienteId),
-    historialCortes(barberia.id, sesion.clienteId, { paraCliente: true }),
+    historialCortes(supabaseAdmin(), barberia.id, sesion.clienteId, { paraCliente: true }),
     contarVisitas(barberia.id, sesion.clienteId),
     proximasCitas(barberia.id, sesion.clienteId),
   ]);

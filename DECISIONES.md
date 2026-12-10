@@ -34,4 +34,15 @@ Cada punto es una decisión que el documento del MVP dejaba abierta. Se eligió 
 23. **Pedir código para un número que no es cliente responde igual pero no manda nada.** Así el formulario no sirve para mandar WhatsApp a cualquiera ni para averiguar quién es cliente.
 24. **Con sesión ligera, la pantalla de verificación manda el código en cuanto abre** (como en el diseño aprobado). Sin sesión, primero pide el número.
 25. **Se agregó `/[slug]/mis-citas`** para el botón "Mis citas" de la barra inferior: con sesión verificada muestra todas las citas próximas; con sesión ligera, solo las reservadas desde ese dispositivo.
-26. **Cada intento de código cuenta aunque falle la validación de formato del lado del servidor no llega a la base**; solo los intentos de 6 dígitos consumen uno de los 5 intentos.
+26. **Solo los códigos de 6 dígitos consumen uno de los 5 intentos**; un código con formato inválido se rechaza antes de tocar la base.
+
+## Panel del barbero
+27. **Login con contraseña o magic link** de Supabase Auth (`shouldCreateUser: false`: solo entran cuentas existentes o invitadas).
+28. **Un barbero ve solo su agenda; el dueño ve "Todos" o filtra por barbero.** En la vista combinada no se calculan huecos libres (cada barbero tiene su horario).
+29. **Etiqueta extra "Por cerrar"** para citas cuya hora ya pasó y que nadie marcó como Atendido o No vino; tocarla abre "Terminar cita".
+30. **"Nuevo"** = el cliente no tiene ninguna cita atendida antes de esa cita.
+31. **Realtime refresca la página del servidor** (`router.refresh()`) cuando cambia una cita de la barbería, y un reloj de 60 s mueve las etiquetas "En silla" y "Sigue". El canal se suscribe hasta que la sesión del barbero está cargada (como `anon` la revisión de RLS falla).
+32. **Las fotos se suben desde el celular directo a Storage** (bucket privado `cortes`, políticas por barbería) en cuanto se toman, ya comprimidas; al guardar solo viaja la ruta. El `corte_id` se genera antes de subir para armar la ruta `barberia/cliente/corte/{frente|lado}.jpg`.
+33. **La nota del corte es visible para el cliente por defecto**, con una casilla para ocultarla.
+34. **Cita manual sin validar horario de la barbería**: el barbero decide (puede atender fuera de horario). Solo se valida que no se traslape con otra cita del mismo barbero. "Ahora" redondea a los 5 minutos anteriores.
+35. **Bloqueos:** el barbero solo bloquea su propio horario; el dueño puede bloquear a cualquier barbero o a toda la barbería.

@@ -148,3 +148,19 @@ function isoLocal(dia: Date): string {
   const d = String(dia.getDate()).padStart(2, "0");
   return `${y}-${m}-${d}`;
 }
+
+/** Working hours of one barber on a local date, as absolute instants (for the agenda). */
+export function horarioDelDia(e: {
+  fecha: string;
+  zonaHoraria: string;
+  horariosBarberia: Horario[];
+  horariosBarbero: Horario[];
+}): [Date, Date][] {
+  const dia = diaSemana(e.fecha);
+  const barberia = rangosDelDia(e.horariosBarberia, dia);
+  const rangos = e.horariosBarbero.length ? intersectar(barberia, rangosDelDia(e.horariosBarbero, dia)) : barberia;
+  return rangos.map(([i, f]): [Date, Date] => [
+    fromZonedTime(`${e.fecha}T${aHora(i)}:00`, e.zonaHoraria),
+    fromZonedTime(`${e.fecha}T${aHora(f)}:00`, e.zonaHoraria),
+  ]);
+}

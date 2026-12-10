@@ -1,5 +1,8 @@
 import "server-only";
-import { supabaseAdmin } from "@/lib/supabase/admin";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/lib/supabase/database.types";
+
+export type ClienteDb = SupabaseClient<Database>;
 
 export const BUCKET_CORTES = "cortes";
 const SEGUNDOS_URL = 10 * 60;
@@ -21,10 +24,11 @@ export function leerFotos(valor: unknown): FotosCorte {
 }
 
 /**
- * Short-lived signed URLs for private photos. Callers MUST have already scoped the paths
- * to the barbershop (and client). Seed placeholders are served from /public.
+ * Short-lived signed URLs for private photos. With the barber's client, Storage policies
+ * enforce the barbershop; with the admin client, callers MUST have scoped the paths.
+ * Seed placeholders are served from /public.
  */
-export async function urlsFirmadas(rutas: string[]): Promise<Map<string, string>> {
+export async function urlsFirmadas(db: ClienteDb, rutas: string[]): Promise<Map<string, string>> {
   const resultado = new Map<string, string>();
   const privadas: string[] = [];
   for (const r of rutas) {
@@ -32,7 +36,7 @@ export async function urlsFirmadas(rutas: string[]): Promise<Map<string, string>
     else privadas.push(r);
   }
   if (privadas.length) {
-    const { data } = await supabaseAdmin().storage.from(BUCKET_CORTES).createSignedUrls(privadas, SEGUNDOS_URL);
+    const { data } = await db.storage.from(BUCKET_CORTES).createSignedUrls(privadas, SEGUNDOS_URL);
     for (const item of data ?? []) if (item.path && item.signedUrl) resultado.set(item.path, item.signedUrl);
   }
   return resultado;

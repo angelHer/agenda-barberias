@@ -1,5 +1,5 @@
 import "server-only";
-import { leerFotos, urlsFirmadas } from "@/lib/fotos";
+import { leerFotos, urlsFirmadas, type ClienteDb } from "@/lib/fotos";
 import { parsearRango } from "@/lib/fechas";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
@@ -21,11 +21,12 @@ export type CorteHistorial = {
  * marked as private. Always scoped by barbershop and client.
  */
 export async function historialCortes(
+  db: ClienteDb,
   barberiaId: string,
   clienteId: string,
   opciones: { paraCliente: boolean; limite?: number },
 ): Promise<CorteHistorial[]> {
-  const { data } = await supabaseAdmin()
+  const { data } = await db
     .from("cortes")
     .select(
       "id,etiquetas,nota,nota_visible_cliente,fotos,creado_en,barbero_id, barbero:barberos(nombre), cita:citas(rango,servicio_id, servicio:servicios(nombre))",
@@ -40,7 +41,7 @@ export async function historialCortes(
     const fotos = leerFotos(f.fotos);
     return [fotos.frente, fotos.lado].filter((r): r is string => Boolean(r));
   });
-  const urls = await urlsFirmadas(rutas);
+  const urls = await urlsFirmadas(db, rutas);
 
   return filas.map((f) => {
     const fotos = leerFotos(f.fotos);
