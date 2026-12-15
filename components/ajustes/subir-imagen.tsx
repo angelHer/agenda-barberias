@@ -43,7 +43,7 @@ export function SubirImagen({ etiqueta, carpeta, url, onCambio }: { etiqueta: st
         {url ? "Cambiar" : "Subir"} {etiqueta.toLowerCase()}
         <input id={id} type="file" accept="image/*" className="sr-only" onChange={(e) => subir(e.target.files?.[0])} />
       </label>
-      {estado === "error" && <span className="text-xs text-amber">No se subió, intenta otra vez.</span>}
+      {estado === "error" && <span className="text-xs text-peligro-noche">No se subió, intenta otra vez.</span>}
     </div>
   );
 }

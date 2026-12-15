@@ -10,7 +10,7 @@ export default async function Etiquetas() {
   const db = await supabaseServidor();
   const { data } = await db.from("etiquetas_rapidas").select("texto").eq("barberia_id", ctx.barberia.id).order("orden");
   return (
-    <main className="flex flex-1 flex-col gap-4 px-5 pt-4 pb-6">
+    <main className="flex flex-1 flex-col gap-4 px-4 pt-4 pb-6">
       <EncabezadoPanel titulo="Etiquetas rápidas" regresar="/app/ajustes" subtitulo="Aparecen al terminar una cita" />
       <FormularioEtiquetas inicial={(data ?? []).map((e) => e.texto)} />
     </main>

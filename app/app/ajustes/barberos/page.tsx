@@ -7,7 +7,7 @@ import { supabaseServidor } from "@/lib/supabase/server";
 
 export const metadata = { title: "Barberos" };
 
-const titulo = "font-sans text-xs font-semibold tracking-[0.06em] text-night-muted uppercase";
+const titulo = "seccion font-normal text-night-muted";
 
 export default async function Barberos() {
   const ctx = await soloDueno();
@@ -23,7 +23,7 @@ export default async function Barberos() {
   const conCuenta = new Set((miembros ?? []).map((m) => m.barbero_id).filter(Boolean));
 
   return (
-    <main className="flex flex-1 flex-col gap-4 px-5 pt-4 pb-6">
+    <main className="flex flex-1 flex-col gap-4 px-4 pt-4 pb-6">
       <EncabezadoPanel titulo="Barberos" regresar="/app/ajustes" />
       {lista.map((b) => {
         const propias = filas.filter((h) => h.barbero_id === b.id);
@@ -42,7 +42,7 @@ export default async function Barberos() {
       <EditorBarbero barberiaId={ctx.barberia.id} semanaPropia={null} semanaBarberia={semanaBarberia} orden={(lista.at(-1)?.orden ?? 0) + 1} />
 
       <h2 className={`mt-2 ${titulo}`}>Cuentas para entrar al panel</h2>
-      <ul className="flex flex-col overflow-hidden rounded-2xl bg-night-card">
+      <ul className="flex flex-col overflow-hidden rounded-xl bg-night-card">
         {(miembros ?? []).map((m) => (
           <li key={m.id} className="flex min-h-12 items-center justify-between gap-2 border-b border-night-line px-4 py-2 text-sm last:border-0">
             <span className="truncate">{m.email}</span>

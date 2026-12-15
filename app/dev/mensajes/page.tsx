@@ -11,7 +11,7 @@ export default function MensajesDev() {
   return (
     <main className="tema-cliente min-h-dvh">
       <div className="mx-auto flex max-w-[640px] flex-col gap-4 p-5">
-        <h1 className="text-2xl font-extrabold">Mensajes de WhatsApp (modo consola)</h1>
+        <h1 className="text-2xl font-bold">Mensajes de WhatsApp (modo consola)</h1>
         <p className="text-sm text-muted">Solo existe fuera de producción. Recarga la página para ver mensajes nuevos.</p>
         {mensajes.length === 0 && <p className="rounded-2xl bg-surface p-4 text-muted">Aún no se ha enviado ningún mensaje.</p>}
         <ul className="flex flex-col gap-3">

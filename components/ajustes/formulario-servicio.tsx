@@ -17,14 +17,14 @@ export function FormularioServicio({ servicio, orden }: { servicio?: Servicio; o
   const c = estado?.campos ?? {};
   const pre = servicio?.id ?? "nuevo";
   return (
-    <form ref={form} action={accion} aria-label={servicio ? `Servicio ${servicio.nombre}` : "Nuevo servicio"} className="flex flex-col gap-2.5 rounded-2xl bg-night-card p-4">
+    <form ref={form} action={accion} aria-label={servicio ? `Servicio ${servicio.nombre}` : "Nuevo servicio"} className="flex flex-col gap-2.5 rounded-xl bg-night-card p-4">
       {servicio && <input type="hidden" name="id" value={servicio.id} />}
       <input type="hidden" name="orden" value={servicio?.orden ?? orden} />
       <label htmlFor={`${pre}-nombre`} className="sr-only">
         Nombre del servicio
       </label>
       <input id={`${pre}-nombre`} name="nombre" defaultValue={servicio?.nombre} placeholder="Nombre del servicio" className={inputBarbero} />
-      {c.nombre && <span className="text-xs text-amber">{c.nombre}</span>}
+      {c.nombre && <span className="text-xs text-peligro-noche">{c.nombre}</span>}
       <div className="flex gap-2">
         <label className="flex flex-1 flex-col gap-1 text-[13px] font-semibold text-night-muted">
           Minutos
@@ -35,9 +35,9 @@ export function FormularioServicio({ servicio, orden }: { servicio?: Servicio; o
           <input name="precio" type="number" inputMode="decimal" min={0} step={1} defaultValue={servicio ? servicio.precio_centavos / 100 : ""} className={inputBarbero} />
         </label>
       </div>
-      {(c.duracionMin || c.precio) && <span className="text-xs text-amber">{c.duracionMin ?? c.precio}</span>}
+      {(c.duracionMin || c.precio) && <span className="text-xs text-peligro-noche">{c.duracionMin ?? c.precio}</span>}
       <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
-        <input type="checkbox" name="activo" defaultChecked={servicio?.activo ?? true} className="size-5 accent-amber" />
+        <input type="checkbox" name="activo" defaultChecked={servicio?.activo ?? true} className="size-5 accent-acento-noche" />
         Visible para reservar
       </label>
       <Aviso estado={estado} />

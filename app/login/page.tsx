@@ -22,15 +22,15 @@ export default async function Login({ searchParams }: PageProps<"/login">) {
   return (
     <main className="tema-barbero flex min-h-dvh flex-col">
       <div className="mx-auto flex w-full max-w-[420px] flex-1 flex-col justify-center gap-6 px-5 py-10">
-        <span className="flex size-14 items-center justify-center rounded-2xl bg-amber text-ink">
+        <span className="flex size-14 items-center justify-center rounded-full bg-night-card text-acento-noche">
           <Scissors size={26} aria-hidden="true" />
         </span>
         <div className="flex flex-col gap-1">
-          <h1 className="text-[28px] leading-tight font-extrabold">Entra a tu agenda</h1>
+          <h1 className="text-[34px] leading-[1.12] font-bold tracking-[-0.025em]">Entra a tu agenda</h1>
           <p className="text-night-muted">Solo para barberos y dueños de la barbería.</p>
         </div>
         {error && (
-          <p role="alert" className="rounded-xl bg-night-card px-4 py-3 text-sm text-amber">
+          <p role="alert" className="rounded-xl bg-night-card px-4 py-3 text-sm text-peligro-noche">
             {error}
           </p>
         )}

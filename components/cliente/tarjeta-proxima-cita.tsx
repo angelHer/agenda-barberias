@@ -8,25 +8,30 @@ export function TarjetaProximaCita({ slug, cita, zona }: { slug: string; cita: C
   const dia = formatInTimeZone(cita.inicio, zona, "EEE", { locale: es }).replace(".", "").toUpperCase();
   const numero = formatInTimeZone(cita.inicio, zona, "d");
   return (
-    <div className="flex items-center gap-3 rounded-2xl bg-ink px-4 py-3.5 text-bone">
-      <Link href={`/${slug}/cita/${cita.id}`} className="flex flex-1 items-center gap-3">
-        <span className="flex size-12 shrink-0 flex-col items-center justify-center rounded-xl bg-amber text-ink">
-          <span className="text-[11px] font-semibold">{dia}</span>
-          <span className="font-display text-lg leading-none font-extrabold">{numero}</span>
-        </span>
-        <span className="flex flex-col gap-0.5">
-          <span className="text-xs text-soft">Próxima cita</span>
-          <span className="text-[15px] font-semibold">
-            {hora(cita.inicio, zona)} · {cita.servicio} con {cita.barbero}
+    <section className="flex flex-col gap-1.5" aria-labelledby="titulo-proxima">
+      <h2 id="titulo-proxima" className="seccion font-normal text-muted">
+        Próxima cita
+      </h2>
+      <div className="flex items-center gap-3.5 rounded-xl bg-surface px-4 py-3">
+        <Link href={`/${slug}/cita/${cita.id}`} className="flex min-w-0 flex-1 items-center gap-3.5">
+          <span className="flex h-[50px] w-12 shrink-0 flex-col items-center overflow-hidden rounded-[10px] bg-surface shadow-[0_0_0_1px_var(--color-line)]">
+            <span className="pt-[5px] text-[10px] font-semibold tracking-[0.04em] text-peligro">{dia}</span>
+            <span className="text-2xl leading-[1.1]">{numero}</span>
           </span>
-        </span>
-      </Link>
-      <Link
-        href={`/${slug}/reservar/horario?reprogramar=${cita.id}&barbero=${cita.barberoId}`}
-        className="flex min-h-11 items-center text-[13px] font-semibold text-amber"
-      >
-        Cambiar
-      </Link>
-    </div>
+          <span className="flex min-w-0 flex-col gap-px">
+            <span className="text-[17px] tracking-[-0.01em]">
+              {hora(cita.inicio, zona)} · {cita.servicio}
+            </span>
+            <span className="text-sm text-muted">Con {cita.barbero}</span>
+          </span>
+        </Link>
+        <Link
+          href={`/${slug}/reservar/horario?reprogramar=${cita.id}&barbero=${cita.barberoId}`}
+          className="flex min-h-11 items-center text-[17px] text-acento"
+        >
+          Cambiar
+        </Link>
+      </div>
+    </section>
   );
 }

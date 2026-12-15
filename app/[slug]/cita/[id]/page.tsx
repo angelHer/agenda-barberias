@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CalendarX, Check, ShieldCheck } from "lucide-react";
 import { CancelarCita } from "@/components/cliente/cancelar-cita";
 import { FilaDetalle } from "@/components/cliente/fila-detalle";
-import { btnPrimarioCliente, btnSecundarioCliente } from "@/components/ui/estilos";
+import { btnPrimarioCliente, seccionCliente } from "@/components/ui/estilos";
 import { citaPorId } from "@/lib/citas-cliente";
 import { barberiaOFallar } from "@/lib/datos/barberia";
 import { fechaLarga, hora, precio } from "@/lib/fechas";
@@ -22,15 +22,15 @@ export default async function CitaConfirmada({ params, searchParams }: PageProps
 
   if (!cita || !puedeAdministrarCita(sesion, { id: cita.id, cliente_id: cita.clienteId })) {
     return (
-      <main className="flex flex-1 flex-col gap-4 px-5 pt-10">
-        <span className="flex size-16 items-center justify-center rounded-full bg-ink text-amber">
-          <ShieldCheck size={30} aria-hidden="true" />
+      <main className="flex flex-1 flex-col items-center gap-3.5 px-4 pt-10 pb-6 text-center">
+        <span className="flex size-[60px] items-center justify-center rounded-full bg-acento-suave text-acento">
+          <ShieldCheck size={28} aria-hidden="true" />
         </span>
-        <h1 className="text-[28px] leading-tight font-extrabold">Confirma que eres tú para ver esta cita</h1>
-        <p className="text-[15px] text-muted">
+        <h1 className="text-[28px] leading-[1.15] font-bold">Confirma que eres tú para ver esta cita</h1>
+        <p className="text-[15px] leading-[1.45] text-muted">
           Toca el link del mensaje de WhatsApp que te mandó la barbería o pide un código a tu celular.
         </p>
-        <Link href={`/${slug}/verificar?siguiente=/${slug}/cita/${id}`} className={btnPrimarioCliente}>
+        <Link href={`/${slug}/verificar?siguiente=/${slug}/cita/${id}`} className={`${btnPrimarioCliente} mt-auto`}>
           Verificar mi número
         </Link>
       </main>
@@ -54,22 +54,23 @@ export default async function CitaConfirmada({ params, searchParams }: PageProps
           : `Hola, ${nombre}. Aquí está tu cita.`;
 
   return (
-    <main className="flex flex-1 flex-col gap-[18px] px-5 pt-8 pb-6">
-      <span className={`flex size-16 items-center justify-center rounded-full ${cancelada ? "bg-line text-rust" : "bg-ink text-amber"}`}>
-        {cancelada ? <CalendarX size={30} aria-hidden="true" /> : <Check size={32} strokeWidth={2.5} aria-hidden="true" />}
-      </span>
-
-      <div className="flex flex-col gap-1.5">
-        <h1 className="text-[30px] leading-[1.1] font-extrabold">{titulo}</h1>
-        {activa && (
-          <p className="text-[15px] leading-relaxed text-muted">
+    <main className="flex flex-1 flex-col gap-5 px-4 pt-10 pb-6">
+      <div className="flex flex-col items-center gap-3.5 text-center">
+        <span className={`flex size-[68px] items-center justify-center rounded-full text-white ${cancelada ? "bg-peligro" : "bg-exito"}`}>
+          {cancelada ? <CalendarX size={30} aria-hidden="true" /> : <Check size={34} strokeWidth={2.8} aria-hidden="true" />}
+        </span>
+        <div className="flex flex-col gap-1.5">
+          <h1 className="text-[28px] leading-[1.15] font-bold">{titulo}</h1>
+          {activa && (
+          <p className="text-[15px] leading-[1.4] text-muted">
             Te mandamos la confirmación por WhatsApp y un recordatorio un día antes.
           </p>
         )}
-        {cancelada && <p className="text-[15px] text-muted">Cuando quieras, aparta otro horario.</p>}
+          {cancelada && <p className="text-[15px] text-muted">Cuando quieras, aparta otro horario.</p>}
+        </div>
       </div>
 
-      <dl className="flex flex-col rounded-2xl bg-surface px-4 py-1">
+      <dl className="flex flex-col rounded-xl bg-surface pl-4">
         <FilaDetalle etiqueta="Servicio" valor={`${cita.servicio} · ${cita.duracionMin} min`} />
         <FilaDetalle etiqueta="Barbero" valor={cita.barbero} />
         <FilaDetalle etiqueta="Fecha" valor={fechaLarga(cita.inicio, zona).replace(/^./, (c) => c.toUpperCase())} />
@@ -78,12 +79,12 @@ export default async function CitaConfirmada({ params, searchParams }: PageProps
       </dl>
 
       {activa && (
-        <section className="flex flex-col gap-2" aria-labelledby="titulo-wa">
-          <h2 id="titulo-wa" className="font-sans text-xs font-semibold tracking-[0.06em] text-muted uppercase">
+        <section className="flex flex-col gap-1.5" aria-labelledby="titulo-wa">
+          <h2 id="titulo-wa" className={seccionCliente}>
             Así te llega por WhatsApp
           </h2>
-          <div className="rounded-2xl bg-wa-bg p-3">
-            <div className="flex flex-col gap-1.5 rounded-[4px_14px_14px_14px] bg-surface px-3 py-2.5 text-[13px] leading-relaxed">
+          <div className="rounded-xl bg-surface px-4 py-3.5">
+            <div className="flex flex-col gap-1.5 rounded-[18px_18px_18px_6px] bg-bone px-3.5 py-2.5 text-[15px] leading-[1.4]">
               <span>
                 Hola {nombre}, tu cita en <b>{barberia.nombre}</b> quedó para el{" "}
                 <b>
@@ -91,41 +92,42 @@ export default async function CitaConfirmada({ params, searchParams }: PageProps
                 </b>{" "}
                 con {cita.barbero}.
               </span>
-              <span className="font-semibold text-wa-text">Reprogramar o cancelar →</span>
+              <span className="font-medium text-acento">Reprogramar o cancelar</span>
             </div>
           </div>
         </section>
       )}
 
-      <div className="mt-auto flex flex-col gap-2">
+      <div className="mt-auto flex flex-col gap-1">
         {editable ? (
           <>
-            <div className="flex gap-2">
-              <Link href={`/${slug}/reservar/horario?reprogramar=${cita.id}&barbero=${cita.barberoId}`} className={btnSecundarioCliente}>
+            <Link href={`/${slug}/mis-cortes`} className={btnPrimarioCliente}>
+              Ver mis cortes
+            </Link>
+            <div className="flex flex-wrap">
+              <Link
+                href={`/${slug}/reservar/horario?reprogramar=${cita.id}&barbero=${cita.barberoId}`}
+                className="flex h-11 flex-1 items-center justify-center text-[17px] text-acento"
+              >
                 Reprogramar
               </Link>
-              <Link href={`/${slug}/mis-cortes`} className={`${btnPrimarioCliente} h-13 text-[15px]`}>
-                Ver mis cortes
-              </Link>
+              <CancelarCita slug={slug} citaId={cita.id} />
             </div>
-            <CancelarCita slug={slug} citaId={cita.id} />
           </>
         ) : (
           <>
             {activa && (
-              <p className="rounded-xl bg-surface px-3 py-2 text-sm text-muted">
+              <p className="rounded-xl bg-surface px-4 py-3 text-[15px] text-muted">
                 Faltan menos de {barberia.cancelacion_limite_horas} h para tu cita. Si necesitas cambiarla, llama a la
                 barbería{barberia.telefono ? ` al ${barberia.telefono.replace(/^\+52/, "")}` : ""}.
               </p>
             )}
-            <div className="flex gap-2">
-              <Link href={`/${slug}`} className={btnSecundarioCliente}>
-                Reservar otra
-              </Link>
-              <Link href={`/${slug}/mis-cortes`} className={`${btnPrimarioCliente} h-13 text-[15px]`}>
-                Ver mis cortes
-              </Link>
-            </div>
+            <Link href={`/${slug}/mis-cortes`} className={btnPrimarioCliente}>
+              Ver mis cortes
+            </Link>
+            <Link href={`/${slug}`} className="flex h-11 items-center justify-center text-[17px] text-acento">
+              Reservar otra
+            </Link>
           </>
         )}
       </div>

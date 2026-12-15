@@ -1,11 +1,11 @@
 /** Loading placeholders shared by loading.tsx files. Screen readers get one "Cargando…" status. */
 export function EsqueletoLista({ filas = 5, alto = "h-16", encabezado = true }: { filas?: number; alto?: string; encabezado?: boolean }) {
   return (
-    <div role="status" aria-live="polite" className="flex flex-1 flex-col gap-3 px-5 pt-5 pb-6">
+    <div role="status" aria-live="polite" className="flex flex-1 flex-col gap-3 px-4 pt-5 pb-6">
       <span className="sr-only">Cargando…</span>
       {encabezado && (
         <>
-          <div className="skeleton h-8 w-2/3" />
+          <div className="skeleton h-10 w-2/3" />
           <div className="skeleton h-4 w-1/3" />
         </>
       )}
@@ -20,7 +20,7 @@ export function EsqueletoLista({ filas = 5, alto = "h-16", encabezado = true }: 
 
 export function EsqueletoHorarios() {
   return (
-    <div role="status" aria-live="polite" className="flex flex-1 flex-col gap-4 px-5 pt-5 pb-6">
+    <div role="status" aria-live="polite" className="flex flex-1 flex-col gap-4 px-4 pt-5 pb-6">
       <span className="sr-only">Cargando horarios…</span>
       <div className="skeleton h-6 w-1/2" />
       <div className="flex gap-2">

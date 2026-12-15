@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Inter } from "next/font/google";
+import { Inter } from "next/font/google";
 import { AvisoSinConexion } from "@/components/ui/aviso-sin-conexion";
 import "./globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], weight: ["400", "500", "600"] });
-const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], weight: ["600", "800"] });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 
 export const metadata: Metadata = {
   title: { default: "Agenda de barbería", template: "%s · Agenda de barbería" },
@@ -17,12 +16,12 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#16181D",
+  themeColor: "#F2F2F7",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-MX" className={`${inter.variable} ${archivo.variable} h-full`}>
+    <html lang="es-MX" className={`${inter.variable} h-full`}>
       <body className="min-h-full">
         <AvisoSinConexion />
         {children}

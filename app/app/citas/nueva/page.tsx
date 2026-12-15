@@ -31,7 +31,7 @@ export default async function NuevaCita({ searchParams }: PageProps<"/app/citas/
   const fechaInicial = valido ? fechaLocal(inicio, zona) : (texto(sp.fecha) ?? hoy);
 
   return (
-    <main className="flex flex-1 flex-col gap-5 px-5 pt-4 pb-6">
+    <main className="flex flex-1 flex-col gap-5 px-4 pt-4 pb-6">
       <EncabezadoPanel titulo="Nueva cita" />
       <FormularioCitaManual
         servicios={serviciosRes.data ?? []}

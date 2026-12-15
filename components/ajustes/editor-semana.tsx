@@ -16,7 +16,7 @@ export function EditorSemana({ semana, onCambio, prefijo }: { semana: DiaSemana[
         return (
           <li key={dia} className="flex min-h-14 items-center gap-2 py-1.5">
             <label className="flex w-32 shrink-0 cursor-pointer items-center gap-2.5">
-              <input type="checkbox" checked={d.abierto} onChange={(e) => cambiar(dia, { abierto: e.target.checked })} className="size-5 accent-amber" />
+              <input type="checkbox" checked={d.abierto} onChange={(e) => cambiar(dia, { abierto: e.target.checked })} className="size-5 accent-acento-noche" />
               <span className="font-semibold">{nombre}</span>
             </label>
             {d.abierto ? (

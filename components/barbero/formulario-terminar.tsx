@@ -1,16 +1,18 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useState, useTransition, type ReactNode } from "react";
 import { guardarCorte } from "@/app/app/acciones";
 import { EspacioFoto } from "@/components/barbero/espacio-foto";
-import { btnPrimarioBarbero } from "@/components/ui/estilos";
+import { btnPrimarioBarbero, seccionBarbero, segmentoActivo, segmentoBarbero, segmentoOpcion } from "@/components/ui/estilos";
 
 type Props = {
   citaId: string;
   corteId: string;
   rutaBase: string;
   etiquetasRapidas: string[];
+  /** "La vez pasada" block, shown between the status switch and the photos. */
+  anterior?: ReactNode;
   inicial: { estado: "atendida" | "no_asistio"; etiquetas: string[]; nota: string; notaVisible: boolean; fotoFrente?: string; fotoLado?: string; vistaFrente?: string; vistaLado?: string };
 };
 
@@ -28,7 +30,7 @@ export function FormularioTerminar(p: Props) {
 
   const alternar = (t: string) => setEtiquetas((a) => (a.includes(t) ? a.filter((x) => x !== t) : [...a, t]));
   const ocupado = (o: boolean) => setSubiendo((n) => n + (o ? 1 : -1));
-  const pestana = (activa: boolean) => `flex h-11 flex-1 items-center justify-center rounded-[9px] text-sm font-semibold ${activa ? "bg-night-text text-night" : "text-night-muted"}`;
+  const pestana = (activa: boolean) => `${segmentoOpcion} ${activa ? segmentoActivo : ""}`;
 
   const guardar = () =>
     iniciar(async () => {
@@ -42,7 +44,7 @@ export function FormularioTerminar(p: Props) {
 
   return (
     <div className="flex flex-1 flex-col gap-3.5">
-      <div className="flex rounded-xl bg-night-card p-1" role="radiogroup" aria-label="¿Cómo terminó la cita?">
+      <div className={segmentoBarbero} role="radiogroup" aria-label="¿Cómo terminó la cita?">
         <button type="button" role="radio" aria-checked={estado === "atendida"} onClick={() => setEstado("atendida")} className={pestana(estado === "atendida")}>
           Atendido
         </button>
@@ -51,18 +53,20 @@ export function FormularioTerminar(p: Props) {
         </button>
       </div>
 
+      {p.anterior}
+
       {estado === "atendida" && (
         <>
-          <fieldset className="flex flex-col gap-2">
-            <legend className="mb-2 text-[13px] font-semibold text-night-muted">Fotos del corte</legend>
+          <fieldset className="flex flex-col gap-1.5">
+            <legend className={`${seccionBarbero} mb-1.5`}>Fotos</legend>
             <div className="flex gap-2">
               <EspacioFoto etiqueta="Frente" ruta={`${p.rutaBase}/frente.jpg`} vistaInicial={p.inicial.vistaFrente} onSubida={setFrente} onOcupado={ocupado} />
               <EspacioFoto etiqueta="Lado" ruta={`${p.rutaBase}/lado.jpg`} vistaInicial={p.inicial.vistaLado} onSubida={setLado} onOcupado={ocupado} />
             </div>
           </fieldset>
 
-          <fieldset className="flex flex-col gap-2">
-            <legend className="mb-2 text-[13px] font-semibold text-night-muted">¿Qué le hiciste? Toca para agregar</legend>
+          <fieldset className="flex flex-col gap-1.5">
+            <legend className={`${seccionBarbero} mb-1.5`}>Etiquetas</legend>
             <div className="flex flex-wrap gap-2">
               {p.etiquetasRapidas.map((t) => {
                 const activa = etiquetas.includes(t);
@@ -72,7 +76,7 @@ export function FormularioTerminar(p: Props) {
                     type="button"
                     aria-pressed={activa}
                     onClick={() => alternar(t)}
-                    className={`h-11 rounded-full border-2 px-4 text-sm font-semibold ${activa ? "border-amber bg-amber text-ink" : "border-night-line-2 text-night-text"}`}
+                    className={`h-[34px] rounded-full px-3 text-sm font-medium ${activa ? "bg-white text-black" : "bg-night-line-2 text-[#EBEBF0]"}`}
                   >
                     {t}
                   </button>
@@ -81,8 +85,8 @@ export function FormularioTerminar(p: Props) {
             </div>
           </fieldset>
 
-          <div className="flex flex-col gap-2">
-            <label htmlFor="nota" className="text-[13px] font-semibold text-night-muted">
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="nota" className={seccionBarbero}>
               Nota para la próxima vez
             </label>
             <textarea
@@ -91,10 +95,10 @@ export function FormularioTerminar(p: Props) {
               value={nota}
               onChange={(e) => setNota(e.target.value)}
               maxLength={1000}
-              className="resize-none rounded-xl border-2 border-night-line bg-night-card px-3 py-2.5 text-sm leading-snug text-night-text outline-none focus:border-amber"
+              className="resize-none rounded-xl border-2 border-night-card bg-night-card px-4 py-3 text-[17px] leading-[1.35] text-white outline-none focus:border-acento-noche"
             />
-            <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
-              <input type="checkbox" checked={notaVisible} onChange={(e) => setNotaVisible(e.target.checked)} className="size-5 accent-amber" />
+            <label className="flex min-h-11 cursor-pointer items-center gap-3 px-4 text-[15px] text-night-muted">
+              <input type="checkbox" checked={notaVisible} onChange={(e) => setNotaVisible(e.target.checked)} className="size-5 accent-acento-noche" />
               El cliente puede ver esta nota en su historial
             </label>
           </div>
@@ -102,11 +106,11 @@ export function FormularioTerminar(p: Props) {
       )}
 
       {error && (
-        <p role="alert" className="rounded-xl bg-night-card px-3 py-2 text-sm font-medium text-amber">
+        <p role="alert" className="rounded-xl bg-night-card px-4 py-3 text-[15px] text-peligro-noche">
           {error}
         </p>
       )}
-      <button type="button" onClick={guardar} disabled={guardando || subiendo > 0} className={`${btnPrimarioBarbero} mt-auto h-14 w-full text-base`}>
+      <button type="button" onClick={guardar} disabled={guardando || subiendo > 0} className={`${btnPrimarioBarbero} mt-auto w-full`}>
         {subiendo > 0 ? "Subiendo foto…" : guardando ? "Guardando…" : "Guardar y siguiente cliente"}
       </button>
     </div>

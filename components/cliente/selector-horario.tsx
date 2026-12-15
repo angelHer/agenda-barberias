@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
 import { reprogramarCita } from "@/app/[slug]/acciones";
-import { btnPrimarioCliente } from "@/components/ui/estilos";
+import { btnPrimarioCliente, seccionCliente } from "@/components/ui/estilos";
 import type { EstadoFormulario } from "@/lib/validaciones/reserva";
 
 export type SlotVista = { inicio: string; etiqueta: string; libre: boolean; resumen: string };
@@ -37,11 +37,11 @@ export function SelectorHorario(p: Props) {
   return (
     <>
       <section className="flex flex-col gap-2" aria-labelledby="titulo-horarios">
-        <h2 id="titulo-horarios" className="font-sans text-[13px] font-semibold text-muted">
-          Horarios disponibles · {p.diaEtiqueta}
+        <h2 id="titulo-horarios" className={`${seccionCliente} font-normal`}>
+          Disponibles · {p.diaEtiqueta}
         </h2>
         {p.slots.length === 0 ? (
-          <p className="rounded-2xl bg-surface p-4 text-sm text-muted">
+          <p className="rounded-xl bg-surface p-4 text-[15px] text-muted">
             No quedan horarios este día. Prueba con otro día o con otro barbero.
           </p>
         ) : (
@@ -58,12 +58,12 @@ export function SelectorHorario(p: Props) {
                     disabled={!s.libre}
                     onClick={() => setElegido(s.inicio)}
                     aria-label={s.libre ? s.etiqueta : `${s.etiqueta}, ocupado`}
-                    className={`h-11 rounded-[10px] border-2 text-sm font-semibold ${
+                    className={`h-11 rounded-full text-[15px] font-medium ${
                       !s.libre
-                        ? "border-[#E8E2D5] text-[#8A867E] line-through"
+                        ? "bg-transparent text-soft line-through"
                         : activo
-                          ? "border-ink bg-ink text-bone"
-                          : "border-line bg-surface text-ink"
+                          ? "bg-ink font-semibold text-white"
+                          : "bg-surface text-black"
                     }`}
                   >
                     {s.etiqueta}
@@ -71,21 +71,20 @@ export function SelectorHorario(p: Props) {
                 );
               })}
             </div>
-            <p className="text-xs text-muted">Los horarios tachados ya están ocupados.</p>
+            <p className="px-4 text-[13px] text-muted">Los horarios tachados ya están ocupados.</p>
           </>
         )}
       </section>
 
-      <div className="sticky bottom-0 -mx-5 mt-auto flex flex-col gap-2.5 bg-bone px-5 pt-3 pb-6">
+      <div className="sticky bottom-0 -mx-4 mt-auto flex flex-col gap-2.5 bg-bone px-4 pt-3 pb-6">
         {estado?.error && (
-          <p role="alert" className="rounded-xl bg-surface px-3 py-2 text-sm font-medium text-rust">
+          <p role="alert" className="rounded-xl bg-surface px-3 py-2 text-sm font-medium text-peligro">
             {estado.error}
           </p>
         )}
-        <div className="flex justify-between text-sm" aria-live="polite">
-          <span className="text-muted">Tu cita</span>
-          <span className="font-semibold">{slot ? `${p.nombreBarbero} · ${slot.resumen}` : "Elige un horario"}</span>
-        </div>
+        <p className="text-center text-[15px] text-muted" aria-live="polite">
+          {slot ? `${p.nombreBarbero} · ${slot.resumen}` : "Elige un horario"}
+        </p>
         {p.reprogramarId ? (
           <form action={accion}>
             <input type="hidden" name="slug" value={p.slug} />

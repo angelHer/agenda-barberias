@@ -13,9 +13,9 @@ export function FormularioInvitacion({ barberos }: { barberos: { id: string; nom
     if (estado?.ok) form.current?.reset();
   }, [estado]);
   const c = estado?.campos ?? {};
-  if (!barberos.length) return <p className="rounded-2xl bg-night-card p-4 text-sm text-night-muted">Todos tus barberos ya tienen cuenta.</p>;
+  if (!barberos.length) return <p className="rounded-xl bg-night-card p-4 text-sm text-night-muted">Todos tus barberos ya tienen cuenta.</p>;
   return (
-    <form ref={form} action={accion} className="flex flex-col gap-3 rounded-2xl bg-night-card p-4">
+    <form ref={form} action={accion} className="flex flex-col gap-3 rounded-xl bg-night-card p-4">
       <Campo id="inv-barbero" etiqueta="Barbero" error={c.barberoId}>
         <select id="inv-barbero" name="barberoId" className={inputBarbero}>
           {barberos.map((b) => (
