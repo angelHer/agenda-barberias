@@ -130,8 +130,8 @@ async function VistaDia({ fecha, barberoId, zona }: { fecha: string; barberoId: 
         </p>
       ) : (
         <ol className="mx-4 mt-1 mb-4 flex flex-col overflow-hidden rounded-xl bg-night-card" aria-label="Agenda del día">
-          {filas.map((f) => (
-            <FilaAgenda key={`${f.tipo}-${f.inicio.toISOString()}-${f.tipo === "cita" ? f.cita.id : ""}`} fila={f} zona={zona} barberoId={barberoId} />
+          {filas.map((f, i) => (
+            <FilaAgenda key={`${f.tipo}-${f.inicio.toISOString()}-${f.tipo === "cita" ? f.cita.id : i}`} fila={f} zona={zona} barberoId={barberoId} />
           ))}
         </ol>
       )}
