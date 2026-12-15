@@ -48,7 +48,7 @@ export function FormularioCitaManual(p: Props) {
       <fieldset className="flex flex-col gap-2">
         <legend className={`${etiqueta} mb-2`}>Cliente</legend>
         {cliente ? (
-          <div className="flex items-center gap-3 rounded-xl bg-night-card px-3 py-2.5">
+          <div key="elegido" className="flex items-center gap-3 rounded-xl bg-night-card px-3 py-2.5">
             <input type="hidden" name="clienteId" value={cliente.id} />
             <span className="flex flex-1 flex-col">
               <span className="font-semibold">{cliente.nombre}</span>
@@ -59,7 +59,7 @@ export function FormularioCitaManual(p: Props) {
             </button>
           </div>
         ) : nuevo ? (
-          <div className="flex flex-col gap-3 rounded-xl bg-night-card p-3">
+          <div key="nuevo" className="flex flex-col gap-3 rounded-xl bg-night-card p-3">
             <div className="flex flex-col gap-1.5">
               <label htmlFor="nuevoNombre" className={etiqueta}>
                 Nombre
@@ -79,7 +79,9 @@ export function FormularioCitaManual(p: Props) {
             </button>
           </div>
         ) : (
-          <div className="flex flex-col gap-2">
+          // Distinct keys per branch: otherwise React reuses the controlled search <input> as the
+          // uncontrolled "Nombre" field and warns about switching from controlled to uncontrolled.
+          <div key="buscar" className="flex flex-col gap-2">
             <div className="relative">
               <Search size={18} aria-hidden="true" className="absolute top-1/2 left-3 -translate-y-1/2 text-night-muted" />
               <input

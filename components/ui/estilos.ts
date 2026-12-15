@@ -20,8 +20,9 @@ export const btnPrimarioBarbero =
   "flex h-[50px] items-center justify-center gap-2 rounded-full bg-white px-5 text-[17px] font-semibold tracking-[-0.01em] text-black transition-opacity disabled:opacity-50";
 export const btnSecundarioBarbero =
   "flex h-[50px] items-center justify-center gap-2 rounded-full bg-night-card px-4 text-[17px] font-semibold text-acento-noche";
+/** Raised fill (#2C2C2E) so the field stays visible both on the black page and inside #1C1C1E cards. */
 export const inputBarbero =
-  "h-12 w-full rounded-xl border-2 border-night-card bg-night-card px-4 text-[17px] text-night-text outline-none placeholder:text-night-muted focus:border-acento-noche";
+  "h-12 w-full rounded-xl border-2 border-night-line-2 bg-night-line-2 px-4 text-[17px] text-night-text outline-none placeholder:text-night-muted focus:border-acento-noche";
 export const tarjetaBarbero = "rounded-xl bg-night-card";
 /** Segmented control (Día/Semana, Atendido/No vino). */
 export const segmentoBarbero = "flex rounded-[9px] bg-night-card p-0.5";
