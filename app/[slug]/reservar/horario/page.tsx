@@ -96,14 +96,14 @@ export default async function ElegirHorario({ params, searchParams }: PageProps<
         <span id="titulo-barbero" className={seccionCliente}>
           Barbero
         </span>
-        <ul className="flex gap-2 overflow-x-auto rounded-xl bg-surface px-2 py-3.5">
+        <ul className="sin-barra flex gap-2 overflow-x-auto md:flex-wrap md:overflow-visible rounded-xl bg-surface px-2 py-3.5">
           {opciones.map((b) => {
             const activo = b.id === barberoId;
             const anillo = activo
               ? "bg-ink text-white ring-2 ring-acento ring-offset-2 ring-offset-surface"
               : "bg-line text-[#3A3A3C]";
             return (
-              <li key={b.id} className="min-w-[64px] flex-1">
+              <li key={b.id} className="w-[76px] shrink-0 grow md:grow-0">
                 <Link
                   href={enlace({ barbero: b.id })}
                   aria-current={activo ? "true" : undefined}
@@ -117,7 +117,7 @@ export default async function ElegirHorario({ params, searchParams }: PageProps<
                   ) : (
                     <Avatar nombre={b.nombre} foto={b.foto_url} tamano={52} className={anillo} />
                   )}
-                  <span className={`text-[13px] ${activo ? "font-semibold text-black" : "text-muted"}`}>{b.nombre}</span>
+                  <span className={`max-w-full truncate text-[13px] ${activo ? "font-semibold text-black" : "text-muted"}`}>{b.nombre}</span>
                 </Link>
               </li>
             );
@@ -129,7 +129,7 @@ export default async function ElegirHorario({ params, searchParams }: PageProps<
         <span id="titulo-dia" className={seccionCliente}>
           Día
         </span>
-        <ul className="flex gap-1 overflow-x-auto rounded-xl bg-surface px-1.5 py-2.5">
+        <ul className="sin-barra flex gap-1 overflow-x-auto md:flex-wrap md:gap-y-3 md:overflow-visible rounded-xl bg-surface px-1.5 py-2.5">
           {dias.map((d) => {
             const { corto, numero } = partesDia(d.fecha);
             const activo = d.fecha === fecha;
@@ -149,7 +149,7 @@ export default async function ElegirHorario({ params, searchParams }: PageProps<
             );
             const clase = "flex w-12 shrink-0 flex-col items-center gap-1";
             return (
-              <li key={d.fecha} className="flex-1">
+              <li key={d.fecha} className="flex-1 md:flex-none">
                 {d.abierto ? (
                   <Link href={enlace({ fecha: d.fecha })} aria-current={activo ? "date" : undefined} className={clase} scroll={false}>
                     {contenido}

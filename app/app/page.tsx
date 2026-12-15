@@ -81,8 +81,8 @@ export default async function Agenda({ searchParams }: PageProps<"/app">) {
         )}
 
         {ctx.rol === "dueno" && barberos.length > 1 && (
-          <nav aria-label="Filtrar por barbero" className="-mx-4 overflow-x-auto px-4">
-            <ul className="flex gap-2">
+          <nav aria-label="Filtrar por barbero" className="sin-barra -mx-4 overflow-x-auto px-4">
+            <ul className="flex gap-2 md:flex-wrap">
               {[{ id: TODOS, nombre: "Todos" }, ...barberos].map((b) => (
                 <li key={b.id}>
                   <Link

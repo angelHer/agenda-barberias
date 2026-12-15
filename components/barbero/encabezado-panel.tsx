@@ -27,7 +27,7 @@ export function EncabezadoPanel({
         {titulo ? <h1 className="truncate text-center text-[17px] font-semibold tracking-normal">{titulo}</h1> : <span />}
         <span />
       </div>
-      {subtitulo && <div className="truncate text-center text-[13px] text-night-muted">{subtitulo}</div>}
+      {subtitulo && <div className="text-center text-[13px] text-night-muted">{subtitulo}</div>}
     </div>
   );
 }

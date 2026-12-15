@@ -76,7 +76,7 @@ export function SelectorHorario(p: Props) {
         )}
       </section>
 
-      <div className="sticky bottom-0 -mx-4 mt-auto flex flex-col gap-2.5 bg-bone px-4 pt-3 pb-6">
+      <div className="sticky bottom-0 -mx-4 mt-auto md:mt-2 flex flex-col gap-2.5 bg-bone px-4 pt-3 pb-6">
         {estado?.error && (
           <p role="alert" className="rounded-xl bg-surface px-3 py-2 text-sm font-medium text-peligro">
             {estado.error}

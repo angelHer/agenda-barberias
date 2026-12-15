@@ -110,7 +110,7 @@ export function FormularioTerminar(p: Props) {
           {error}
         </p>
       )}
-      <button type="button" onClick={guardar} disabled={guardando || subiendo > 0} className={`${btnPrimarioBarbero} mt-auto w-full`}>
+      <button type="button" onClick={guardar} disabled={guardando || subiendo > 0} className={`${btnPrimarioBarbero} mt-auto md:mt-2 w-full`}>
         {subiendo > 0 ? "Subiendo foto…" : guardando ? "Guardando…" : "Guardar y siguiente cliente"}
       </button>
     </div>

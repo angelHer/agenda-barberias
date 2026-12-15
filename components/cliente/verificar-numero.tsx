@@ -80,7 +80,7 @@ export function VerificarNumero({ slug, telefonoSesion, siguiente }: Props) {
             {errorEnvio}
           </p>
         )}
-        <button type="submit" className={`${btnPrimarioCliente} mt-auto`} disabled={pidiendo}>
+        <button type="submit" className={`${btnPrimarioCliente} mt-auto md:mt-2`} disabled={pidiendo}>
           {pidiendo ? "Enviando…" : "Mandarme el código"}
         </button>
       </form>
@@ -128,7 +128,7 @@ export function VerificarNumero({ slug, telefonoSesion, siguiente }: Props) {
         </span>
       </div>
 
-      <div className="mt-auto flex flex-col gap-3">
+      <div className="mt-auto md:mt-2 flex flex-col gap-3">
         <button type="submit" className={btnPrimarioCliente} disabled={verificando}>
           {verificando ? "Revisando…" : "Ver mis cortes"}
         </button>

@@ -30,7 +30,7 @@ export default async function CitaConfirmada({ params, searchParams }: PageProps
         <p className="text-[15px] leading-[1.45] text-muted">
           Toca el link del mensaje de WhatsApp que te mandó la barbería o pide un código a tu celular.
         </p>
-        <Link href={`/${slug}/verificar?siguiente=/${slug}/cita/${id}`} className={`${btnPrimarioCliente} mt-auto`}>
+        <Link href={`/${slug}/verificar?siguiente=/${slug}/cita/${id}`} className={`${btnPrimarioCliente} mt-auto md:mt-2`}>
           Verificar mi número
         </Link>
       </main>
@@ -98,7 +98,7 @@ export default async function CitaConfirmada({ params, searchParams }: PageProps
         </section>
       )}
 
-      <div className="mt-auto flex flex-col gap-1">
+      <div className="mt-auto md:mt-2 flex flex-col gap-1">
         {editable ? (
           <>
             <Link href={`/${slug}/mis-cortes`} className={btnPrimarioCliente}>

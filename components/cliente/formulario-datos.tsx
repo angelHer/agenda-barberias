@@ -153,7 +153,7 @@ export function FormularioDatos(p: Props) {
       </div>
       {campos.acepto && <span className="-mt-2 px-4 text-[13px] font-medium text-peligro">{campos.acepto}</span>}
 
-      <div className="sticky bottom-0 -mx-4 mt-auto flex flex-col gap-2 bg-bone px-4 pt-3 pb-6">
+      <div className="sticky bottom-0 -mx-4 mt-auto md:mt-2 flex flex-col gap-2 bg-bone px-4 pt-3 pb-6">
         {estado?.error && (
           <div role="alert" className="flex flex-col gap-1 rounded-xl bg-surface px-3 py-2 text-sm font-medium text-peligro">
             <span>{estado.error}</span>

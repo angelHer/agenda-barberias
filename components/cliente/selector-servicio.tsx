@@ -59,7 +59,7 @@ export function SelectorServicio({
         </div>
       </fieldset>
 
-      <div className="sticky bottom-0 -mx-4 mt-auto bg-bone px-4 pt-3 pb-6">
+      <div className="sticky bottom-0 -mx-4 mt-auto md:mt-2 bg-bone px-4 pt-3 pb-6">
         <Link
           href={`/${slug}/reservar/horario?servicio=${elegido}${extraParams}`}
           className={btnPrimarioCliente}
