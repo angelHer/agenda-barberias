@@ -32,8 +32,17 @@ jobs:
       - name: Pruebas unitarias
         run: npm test
 
+      # Shared runners sometimes hit the image registry rate limit; the CLI retry can then
+      # collide with ports from the first attempt. Stop, wait and try again (3 attempts).
       - name: Levantar Supabase local
-        run: npx supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor
+        run: |
+          for intento in 1 2 3; do
+            if npx supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor; then exit 0; fi
+            echo "::warning::supabase start falló (intento $intento), reintentando"
+            npx supabase stop --no-backup || true
+            sleep $((intento * 20))
+          done
+          exit 1
 
       - name: Escribir .env.local
         run: |
