@@ -1,6 +1,15 @@
 import { z } from "zod";
 import { normalizarTelefono } from "@/lib/telefono";
 
+/** Optional free text: trimmed, blank becomes null. */
+const textoOpcional = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max, `Máximo ${max} caracteres.`)
+    .optional()
+    .transform((v) => v || null);
+
 const hhmm = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Hora inválida.");
 
 export const esquemaDatosBarberia = z.object({
@@ -22,6 +31,9 @@ export const esquemaDatosBarberia = z.object({
       return t;
     }),
   logoUrl: z.url().max(500).optional().or(z.literal("")),
+  responsable: textoOpcional(120),
+  domicilio: textoOpcional(200),
+  contacto: textoOpcional(120),
 });
 
 export const esquemaServicio = z.object({

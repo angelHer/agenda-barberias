@@ -159,11 +159,14 @@ Prueba: reserva una cita con tu celular → llega la confirmación. Pide un cód
 ```bash
 npm run nueva-barberia -- --nombre "Barbería Don Memo" --slug don-memo --email memo@correo.mx
 # opcionales: --barbero "Memo"  --password "algo-seguro"
+# aviso de privacidad: --responsable "Guillermo Ruiz"  --domicilio "Calle 5 #10, Pachuca"  --contacto "memo@correo.mx"
 ```
 
 Crea la barbería con horario de martes a domingo de 10:00 a 20:00, los 5 servicios del demo, las etiquetas rápidas, un barbero y la cuenta del dueño (con contraseña generada si no das una). Al final imprime el link para clientes y los datos de entrada. Usa las variables de `.env.local`; para producción, exporta antes `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` y `NEXT_PUBLIC_APP_URL` del proyecto real.
 
 Después, desde **Ajustes**, el dueño sube su logo, ajusta precios y horario e invita a sus barberos por correo.
+
+Cada barbería es la **responsable** de los datos de sus clientes y aparece con su nombre, domicilio y contacto en `/<slug>/privacidad`. Si no se pasan esos datos al script, este avisa al final y el dueño los llena en **Ajustes → Datos**; mientras falten, el aviso muestra que está incompleto.
 
 ## Estructura
 

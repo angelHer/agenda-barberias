@@ -3,7 +3,7 @@
 ## Antes de un cliente real
 
 - **Probar WhatsApp con credenciales reales de Meta.** Los flujos de n8n se importaron y probaron en n8n 3.5.5 (firma, plantillas, errores y verificación del webhook), pero sin token ni plantillas aprobadas no se ha visto llegar un mensaje real.
-- **Llenar el aviso de privacidad:** `/[slug]/privacidad` tiene `[RESPONSABLE]`, `[DOMICILIO]` y `[CONTACTO]` por llenar con los datos de cada barbería (y revisarlo con un abogado).
+- **Revisar el aviso de privacidad con un abogado:** cada barbería ya llena su responsable, domicilio y contacto en Ajustes → Datos, pero falta confirmar el texto contra la ley vigente (reformada en 2025), incluido el plazo de 20 días hábiles para ARCO y si las fotos de la cara cuentan como dato sensible.
 - **Validar `X-Hub-Signature-256` en el webhook de Meta** (flujo `entrantes`). Hoy el riesgo es bajo porque la app exige que el celular coincida con la cita, pero conviene cerrarlo.
 - **SMTP propio en Supabase** para invitaciones y links de entrada.
 - **Rate limiting en la base:** la tabla `rate_eventos` crece sin límite; falta un job (pg_cron) que borre eventos viejos, igual que `otp_codigos` y `magic_tokens` vencidos.

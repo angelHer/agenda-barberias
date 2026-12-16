@@ -49,8 +49,10 @@ declare
 begin
   v_barberos := array[v_luis, v_tono, v_memo];
 
-  insert into public.barberias (id, nombre, slug, direccion, telefono, anticipacion_min_minutos, ventana_max_dias, cancelacion_limite_horas)
-  values (v_barberia, 'Barbería Demo', 'demo', 'Av. Juárez 123, Centro, Pachuca', '+527710000000', 60, 14, 2);
+  insert into public.barberias (id, nombre, slug, direccion, telefono, anticipacion_min_minutos, ventana_max_dias, cancelacion_limite_horas,
+    privacidad_responsable, privacidad_domicilio, privacidad_contacto)
+  values (v_barberia, 'Barbería Demo', 'demo', 'Av. Juárez 123, Centro, Pachuca', '+527710000000', 60, 14, 2,
+    'Memo Hernández', 'Av. Juárez 123, Centro, Pachuca, Hgo.', 'privacidad@demo.mx');
 
   insert into public.barberos (id, barberia_id, nombre, orden) values
     (v_luis, v_barberia, 'Luis', 1),

@@ -7,14 +7,14 @@ export type Database = {
           Tables: {
             "barberias": {
                   Row: {
-                    "anticipacion_min_minutos": number,"cancelacion_limite_horas": number,"creado_en": string,"direccion": string | null,"id": string,"logo_url": string | null,"nombre": string,"slug": string,"telefono": string | null,"ventana_max_dias": number,"zona_horaria": string
+                    "anticipacion_min_minutos": number,"cancelacion_limite_horas": number,"creado_en": string,"direccion": string | null,"id": string,"logo_url": string | null,"nombre": string,"privacidad_contacto": string | null,"privacidad_domicilio": string | null,"privacidad_responsable": string | null,"slug": string,"telefono": string | null,"ventana_max_dias": number,"zona_horaria": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "anticipacion_min_minutos"?: number,"cancelacion_limite_horas"?: number,"creado_en"?: string,"direccion"?: string | null,"id"?: string,"logo_url"?: string | null,"nombre": string,"slug": string,"telefono"?: string | null,"ventana_max_dias"?: number,"zona_horaria"?: string
+                    "anticipacion_min_minutos"?: number,"cancelacion_limite_horas"?: number,"creado_en"?: string,"direccion"?: string | null,"id"?: string,"logo_url"?: string | null,"nombre": string,"privacidad_contacto"?: string | null,"privacidad_domicilio"?: string | null,"privacidad_responsable"?: string | null,"slug": string,"telefono"?: string | null,"ventana_max_dias"?: number,"zona_horaria"?: string
                   }
                   Update: {
-                    "anticipacion_min_minutos"?: number,"cancelacion_limite_horas"?: number,"creado_en"?: string,"direccion"?: string | null,"id"?: string,"logo_url"?: string | null,"nombre"?: string,"slug"?: string,"telefono"?: string | null,"ventana_max_dias"?: number,"zona_horaria"?: string
+                    "anticipacion_min_minutos"?: number,"cancelacion_limite_horas"?: number,"creado_en"?: string,"direccion"?: string | null,"id"?: string,"logo_url"?: string | null,"nombre"?: string,"privacidad_contacto"?: string | null,"privacidad_domicilio"?: string | null,"privacidad_responsable"?: string | null,"slug"?: string,"telefono"?: string | null,"ventana_max_dias"?: number,"zona_horaria"?: string
                   }
                   Relationships: [
                     

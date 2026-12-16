@@ -32,13 +32,25 @@ export async function guardarDatosBarberia(_p: EstadoPanel, datos: FormData): Pr
     direccion: datos.get("direccion") || undefined,
     telefono: datos.get("telefono") || undefined,
     logoUrl: datos.get("logoUrl") || undefined,
+    responsable: datos.get("responsable") ?? undefined,
+    domicilio: datos.get("domicilio") ?? undefined,
+    contacto: datos.get("contacto") ?? undefined,
   });
   if (!parseo.success) return { campos: erroresPorCampo(parseo.error) };
   const e = parseo.data;
   const db = await supabaseServidor();
   const { error } = await db
     .from("barberias")
-    .update({ nombre: e.nombre, slug: e.slug, direccion: e.direccion ?? null, telefono: e.telefono, logo_url: e.logoUrl || null })
+    .update({
+      nombre: e.nombre,
+      slug: e.slug,
+      direccion: e.direccion ?? null,
+      telefono: e.telefono,
+      logo_url: e.logoUrl || null,
+      privacidad_responsable: e.responsable,
+      privacidad_domicilio: e.domicilio,
+      privacidad_contacto: e.contacto,
+    })
     .eq("id", ctx.barberia.id);
   if (error?.code === "23505") return { campos: { slug: "Ese link ya lo usa otra barbería. Prueba con otro." } };
   if (error) return { error: ERROR };
