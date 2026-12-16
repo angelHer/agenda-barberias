@@ -1,28 +1,38 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bone: #f4f1ea;
-  --color-ink: #16181d;
-  --color-muted: #5c5a55;
-  --color-line: #ddd6c8;
-  --color-surface: #ffffff;
-  --color-rust: #9e3f1c;
-  --color-night: #121418;
-  --color-night-card: #1e2128;
-  --color-night-line: #2a2e36;
-  --color-night-line-2: #3a3f48;
-  --color-night-text: #f2efe8;
-  --color-night-muted: #a19d95;
-  --color-amber: #e9a55b;
-  --color-wa-bg: #e3ede4;
-  --color-wa-text: #2f6b45;
-  --color-soft: #c9c5bc;
+  /* iOS-inspired palette from the "MVP agenda para barberías" design artifact. */
+  /* Client (light, grouped list) */
+  --color-bone: #f2f2f7; /* grouped background */
+  --color-ink: #1c1c1e; /* primary fill and strong text */
+  --color-muted: #6c6c70; /* secondary label */
+  --color-line: #e5e5ea; /* separator */
+  --color-surface: #ffffff; /* grouped cell */
+  --color-acento: #0060df; /* tint */
+  --color-acento-suave: #e8f0fc; /* tinted fill */
+  --color-peligro: #d70015; /* destructive */
+  --color-exito: #34c759;
+  --color-soft: #aeaeb2; /* tertiary / disabled */
+  /* Barber (dark) */
+  --color-night: #000000;
+  --color-night-card: #1c1c1e;
+  --color-night-line: #38383a;
+  --color-night-line-2: #2c2c2e; /* raised fill: chips, inputs */
+  --color-night-text: #ffffff;
+  --color-night-muted: #98989f;
+  --color-night-segmento: #636366; /* selected segment */
+  --color-acento-noche: #0a84ff;
+  --color-peligro-noche: #ff453a;
+  --color-exito-noche: #30d158;
+  --color-aviso-noche: #ff9f0a;
+  --color-wa-bg: #e8f8ec;
+  --color-wa-text: #1f7a3a;
 
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), system-ui, sans-serif;
+  --: var(--font-sans);
 
-  --radius-card: 16px;
-  --radius-btn: 14px;
+  --radius-card: 12px;
+  --radius-btn: 25px;
 }
 
 @layer base {
@@ -35,10 +45,10 @@
   h1,
   h2,
   h3 {
-    @apply font-display;
+    letter-spacing: -0.02em;
   }
   :focus-visible {
-    outline: 3px solid var(--color-amber);
+    outline: 3px solid var(--color-acento);
     outline-offset: 2px;
   }
   button:not(:disabled),
@@ -59,6 +69,22 @@
 }
 
 /* Diagonal stripes for blocked time in the agenda. */
+/* Uppercase section header above a grouped list. */
+@utility seccion {
+  padding-inline: 16px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Horizontal scrollers (barbers, days, filters): swipe without a visible scrollbar on desktop. */
+@utility sin-barra {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 @utility rayado {
   background-image: repeating-linear-gradient(
     -45deg,

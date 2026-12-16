@@ -39,19 +39,19 @@ export function EditorBarbero({ barberiaId, barbero, semanaPropia, semanaBarberi
     });
 
   return (
-    <section aria-label={barbero ? `Barbero ${barbero.nombre}` : "Nuevo barbero"} className="flex flex-col gap-3 rounded-2xl bg-night-card p-4">
+    <section aria-label={barbero ? `Barbero ${barbero.nombre}` : "Nuevo barbero"} className="flex flex-col gap-3 rounded-xl bg-night-card p-4">
       <SubirImagen etiqueta="Foto" carpeta={`${barberiaId}/barberos`} url={foto} onCambio={setFoto} />
       <label htmlFor={`${pre}-nombre`} className="sr-only">
         Nombre del barbero
       </label>
       <input id={`${pre}-nombre`} value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Nombre" className={inputBarbero} />
-      {estado?.campos?.nombre && <span className="text-xs text-amber">{estado.campos.nombre}</span>}
+      {estado?.campos?.nombre && <span className="text-xs text-peligro-noche">{estado.campos.nombre}</span>}
       <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
-        <input type="checkbox" checked={activo} onChange={(e) => setActivo(e.target.checked)} className="size-5 accent-amber" />
+        <input type="checkbox" checked={activo} onChange={(e) => setActivo(e.target.checked)} className="size-5 accent-acento-noche" />
         Activo (los clientes pueden elegirlo)
       </label>
       <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
-        <input type="checkbox" checked={propio} onChange={(e) => setPropio(e.target.checked)} className="size-5 accent-amber" />
+        <input type="checkbox" checked={propio} onChange={(e) => setPropio(e.target.checked)} className="size-5 accent-acento-noche" />
         Tiene su propio horario
       </label>
       {propio && (

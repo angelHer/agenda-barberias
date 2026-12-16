@@ -9,7 +9,10 @@ const ITEMS = [
 
 export function BarraInferior({ slug, activa }: { slug: string; activa: "reservar" | "citas" | "cortes" }) {
   return (
-    <nav aria-label="Secciones" className="sticky bottom-0 flex h-[68px] shrink-0 border-t border-line bg-[#FBF9F4]">
+    <nav
+      aria-label="Secciones"
+      className="sticky bottom-0 flex h-16 shrink-0 border-t border-[#D1D1D6] bg-[#F9F9F9]/95 pb-2 backdrop-blur"
+    >
       {ITEMS.map(({ clave, etiqueta, ruta, Icono }) => {
         const actual = clave === activa;
         return (
@@ -17,9 +20,9 @@ export function BarraInferior({ slug, activa }: { slug: string; activa: "reserva
             key={clave}
             href={`/${slug}${ruta}`}
             aria-current={actual ? "page" : undefined}
-            className={`flex flex-1 flex-col items-center justify-center gap-1 text-xs ${actual ? "font-semibold text-ink" : "font-medium text-muted"}`}
+            className={`flex flex-1 flex-col items-center justify-center gap-[3px] text-[11px] ${actual ? "font-semibold text-acento" : "font-medium text-[#8A8A8E]"}`}
           >
-            <Icono size={22} aria-hidden="true" strokeWidth={actual ? 2.4 : 2} />
+            <Icono size={24} aria-hidden="true" strokeWidth={1.8} />
             {etiqueta}
           </Link>
         );

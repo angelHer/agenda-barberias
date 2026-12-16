@@ -10,7 +10,7 @@ export function FormularioLogin({ siguiente }: { siguiente?: string }) {
 
   if (estado?.enviado) {
     return (
-      <p role="status" className="rounded-2xl bg-night-card p-4 text-night-text">
+      <p role="status" className="rounded-xl bg-night-card p-4 text-night-text">
         Si tu correo está registrado, te llegó un link para entrar. Ábrelo desde este mismo celular.
       </p>
     );
@@ -35,7 +35,7 @@ export function FormularioLogin({ siguiente }: { siguiente?: string }) {
         </div>
       )}
       {estado?.error && (
-        <p role="alert" className="text-sm font-medium text-amber">
+        <p role="alert" className="text-sm font-medium text-peligro-noche">
           {estado.error}
         </p>
       )}

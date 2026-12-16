@@ -46,14 +46,12 @@ export function EspacioFoto({ etiqueta, ruta, vistaInicial, onSubida, onOcupado 
     <div className="flex flex-1 flex-col gap-1">
       <label
         htmlFor={id}
-        className={`relative flex h-[136px] cursor-pointer flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border-2 text-[13px] text-night-muted ${
-          vista ? "border-night-line" : "border-dashed border-night-line-2 bg-night-card"
-        }`}
+        className="relative flex h-[110px] cursor-pointer flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl bg-night-card text-[15px] text-night-muted has-focus-visible:outline-3 has-focus-visible:outline-acento-noche"
       >
         {vista ? (
           <>
             <Image src={vista} alt={`Foto ${etiqueta.toLowerCase()}`} fill unoptimized className="object-cover" />
-            <span className="absolute right-1.5 bottom-1.5 flex items-center gap-1 rounded-lg bg-night/80 px-2 py-1 text-xs font-semibold text-night-text">
+            <span className="absolute right-1.5 bottom-1.5 flex items-center gap-1 rounded-lg bg-black/70 px-2 py-1 text-xs font-semibold text-white">
               <RotateCcw size={12} aria-hidden="true" /> Repetir
             </span>
           </>
@@ -75,7 +73,7 @@ export function EspacioFoto({ etiqueta, ruta, vistaInicial, onSubida, onOcupado 
           onChange={(e) => alElegir(e.target.files?.[0])}
         />
       </label>
-      {estado === "error" && <span className="text-xs text-amber">No se subió. Toca para intentar de nuevo.</span>}
+      {estado === "error" && <span className="text-xs text-peligro-noche">No se subió. Toca para intentar de nuevo.</span>}
     </div>
   );
 }

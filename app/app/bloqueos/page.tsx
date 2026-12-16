@@ -30,23 +30,23 @@ export default async function Bloqueos() {
   const puedeBorrar = (barberoId: string | null) => ctx.rol === "dueno" || (barberoId !== null && barberoId === ctx.barberoId);
 
   return (
-    <main className="flex flex-1 flex-col gap-5 px-5 pt-4 pb-6">
+    <main className="flex flex-1 flex-col gap-5 px-4 pt-4 pb-6">
       <EncabezadoPanel titulo="Bloqueos" subtitulo="Comida, días libres y vacaciones" />
       <FormularioBloqueo barberos={barberos} fechaInicial={fechaLocal(new Date(), zona)} puedeElegir={ctx.rol === "dueno"} />
 
       <section className="flex flex-col gap-2" aria-labelledby="titulo-proximos">
-        <h2 id="titulo-proximos" className="font-sans text-xs font-semibold tracking-[0.06em] text-night-muted uppercase">
+        <h2 id="titulo-proximos" className="seccion font-normal text-night-muted">
           Próximos
         </h2>
         {visibles.length === 0 ? (
-          <p className="rounded-2xl bg-night-card p-4 text-night-muted">No tienes bloqueos próximos.</p>
+          <p className="rounded-xl bg-night-card p-4 text-night-muted">No tienes bloqueos próximos.</p>
         ) : (
           <ul className="flex flex-col gap-2">
             {visibles.map((b) => {
               const { inicio, fin } = parsearRango(b.rango as string);
               const diaCompleto = formatInTimeZone(inicio, zona, "HH:mm") === "00:00" && fin.getTime() - inicio.getTime() >= 86_400_000;
               return (
-                <li key={b.id} className="rayado flex items-center gap-3 rounded-[14px] bg-[#1A1C21] px-3.5 py-2.5">
+                <li key={b.id} className="rayado flex items-center gap-3 rounded-xl bg-night-card px-3.5 py-2.5">
                   <span className="flex flex-1 flex-col">
                     <span className="font-semibold">
                       {b.motivo} · {b.barbero?.nombre ?? "Toda la barbería"}

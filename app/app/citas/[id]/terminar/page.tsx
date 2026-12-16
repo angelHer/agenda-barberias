@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { ChevronRight } from "lucide-react";
+import { Avatar } from "@/components/ui/avatar";
+import { seccionBarbero } from "@/components/ui/estilos";
 import { notFound } from "next/navigation";
 import { EncabezadoPanel } from "@/components/barbero/encabezado-panel";
 import { FormularioTerminar } from "@/components/barbero/formulario-terminar";
@@ -35,23 +38,35 @@ export default async function TerminarCita({ params }: PageProps<"/app/citas/[id
   const inicio = parsearRango(cita.rango as string).inicio;
 
   return (
-    <main className="flex flex-1 flex-col gap-3.5 px-5 pt-4 pb-6">
-      <EncabezadoPanel
-        titulo="Terminar cita"
-        subtitulo={
-          <Link href={`/app/clientes/${cita.cliente_id}`} className="underline-offset-2 hover:underline">
-            {cita.cliente?.nombre} · {cita.servicio?.nombre} · {hora(inicio, zona)}
-          </Link>
-        }
-      />
-      {anterior && (
-        <div className="flex flex-col gap-1 rounded-xl bg-night-card px-3.5 py-2.5">
-          <span className="text-xs font-semibold text-amber">La vez pasada · {fechaCompleta(anterior.fecha, zona)}</span>
-          {anterior.etiquetas.length > 0 && <span className="text-[13px] text-night-text">{anterior.etiquetas.join(" · ")}</span>}
-          {anterior.nota && <span className="text-[13px] leading-snug text-[#D6D2CA]">{anterior.nota}</span>}
-        </div>
-      )}
+    <main className="flex flex-1 flex-col gap-3.5 px-4 pt-2 pb-6">
+      <EncabezadoPanel titulo="Terminar cita" />
+      <Link
+        href={`/app/clientes/${cita.cliente_id}`}
+        className="flex items-center gap-3 rounded-xl bg-night-card px-4 py-2.5 text-white"
+      >
+        <Avatar nombre={cita.cliente?.nombre ?? "?"} tamano={44} className="bg-[#3A3A3C]" />
+        <span className="flex min-w-0 flex-1 flex-col gap-px">
+          <span className="truncate text-[17px] font-semibold tracking-[-0.01em]">{cita.cliente?.nombre}</span>
+          <span className="truncate text-sm text-night-muted">
+            {cita.servicio?.nombre} · {hora(inicio, zona)}
+          </span>
+        </span>
+        <ChevronRight size={16} strokeWidth={3} className="text-[#5A5A5F]" aria-hidden="true" />
+      </Link>
       <FormularioTerminar
+        anterior={
+          anterior && (
+            <section className="flex flex-col gap-1.5" aria-labelledby="titulo-anterior">
+              <h2 id="titulo-anterior" className={`${seccionBarbero} font-normal`}>
+                La vez pasada · {fechaCompleta(anterior.fecha, zona)}
+              </h2>
+              <div className="flex flex-col gap-1 rounded-xl bg-night-card px-4 py-3 text-[15px] leading-[1.35] text-[#EBEBF0]">
+                {anterior.etiquetas.length > 0 && <span>{anterior.etiquetas.join(" · ")}</span>}
+                {anterior.nota && <span>{anterior.nota}</span>}
+              </div>
+            </section>
+          )
+        }
         citaId={cita.id}
         corteId={corteId}
         rutaBase={`${ctx.barberia.id}/${cita.cliente_id}/${corteId}`}

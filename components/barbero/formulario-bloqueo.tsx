@@ -18,7 +18,7 @@ export function FormularioBloqueo({ barberos, fechaInicial, puedeElegir }: { bar
 
   const campos = estado?.campos ?? {};
   return (
-    <form ref={formulario} action={accion} className="flex flex-col gap-3 rounded-2xl border border-night-line bg-night-card p-4">
+    <form ref={formulario} action={accion} className="flex flex-col gap-3 rounded-xl border border-night-line bg-night-card p-4">
       <h2 className="text-lg font-semibold">Nuevo bloqueo</h2>
       {puedeElegir && (
         <div className="flex flex-col gap-1.5">
@@ -46,7 +46,7 @@ export function FormularioBloqueo({ barberos, fechaInicial, puedeElegir }: { bar
           <option value="Vacaciones" />
           <option value="Cita médica" />
         </datalist>
-        {campos.motivo && <span className="text-xs text-amber">{campos.motivo}</span>}
+        {campos.motivo && <span className="text-xs text-peligro-noche">{campos.motivo}</span>}
       </div>
       <div className="flex flex-col gap-1.5">
         <label htmlFor="fecha-bloqueo" className={etiqueta}>
@@ -55,7 +55,7 @@ export function FormularioBloqueo({ barberos, fechaInicial, puedeElegir }: { bar
         <input id="fecha-bloqueo" name="fecha" type="date" defaultValue={fechaInicial} className={inputBarbero} />
       </div>
       <label className="flex min-h-11 cursor-pointer items-center gap-3">
-        <input type="checkbox" name="todoElDia" checked={todoElDia} onChange={(e) => setTodoElDia(e.target.checked)} className="size-5 accent-amber" />
+        <input type="checkbox" name="todoElDia" checked={todoElDia} onChange={(e) => setTodoElDia(e.target.checked)} className="size-5 accent-acento-noche" />
         <span className="font-semibold">Todo el día</span>
       </label>
       {!todoElDia && (
@@ -74,9 +74,9 @@ export function FormularioBloqueo({ barberos, fechaInicial, puedeElegir }: { bar
           </div>
         </div>
       )}
-      {campos.hasta && <span className="text-xs text-amber">{campos.hasta}</span>}
+      {campos.hasta && <span className="text-xs text-peligro-noche">{campos.hasta}</span>}
       {estado?.error && (
-        <p role="alert" className="text-sm text-amber">
+        <p role="alert" className="text-sm text-peligro-noche">
           {estado.error}
         </p>
       )}

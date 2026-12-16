@@ -13,15 +13,18 @@ export function NavegacionPanel({ esDueno }: { esDueno: boolean }) {
     ...(esDueno ? [{ href: "/app/ajustes", etiqueta: "Ajustes", Icono: Settings, activo: ruta.startsWith("/app/ajustes") }] : []),
   ];
   return (
-    <nav aria-label="Panel" className="sticky bottom-0 z-10 flex h-[68px] shrink-0 border-t border-night-line bg-ink">
+    <nav
+      aria-label="Panel"
+      className="sticky bottom-0 z-10 flex h-16 shrink-0 border-t border-[#2C2C2E] bg-[#161616]/95 pb-2 backdrop-blur"
+    >
       {items.map(({ href, etiqueta, Icono, activo }) => (
         <Link
           key={href}
           href={href}
           aria-current={activo ? "page" : undefined}
-          className={`flex flex-1 flex-col items-center justify-center gap-1 text-xs ${activo ? "font-semibold text-amber" : "font-medium text-night-muted"}`}
+          className={`flex flex-1 flex-col items-center justify-center gap-[3px] text-[11px] ${activo ? "font-semibold text-acento-noche" : "font-medium text-[#8E8E93]"}`}
         >
-          <Icono size={22} aria-hidden="true" />
+          <Icono size={24} strokeWidth={1.8} aria-hidden="true" />
           {etiqueta}
         </Link>
       ))}

@@ -66,9 +66,9 @@ export function CodigoOtp({ nombre, onCompleto, invalido }: { nombre: string; on
           onKeyDown={(e) => alTeclear(i, e)}
           onPaste={(e) => alPegar(i, e)}
           onFocus={(e) => e.target.select()}
-          className={`h-[60px] w-full min-w-0 flex-1 rounded-xl border-2 bg-surface text-center font-display text-2xl font-extrabold outline-none ${
-            invalido ? "border-rust" : d ? "border-ink" : i === siguienteVacio ? "border-[#B4542D]" : "border-line"
-          } focus:border-ink`}
+          className={`h-[58px] w-full min-w-0 flex-1 rounded-xl border-2 bg-surface text-center text-[26px] font-semibold text-black outline-none ${
+            invalido ? "border-peligro" : !d && i === siguienteVacio ? "border-acento" : "border-surface"
+          } focus:border-acento`}
         />
       ))}
     </div>

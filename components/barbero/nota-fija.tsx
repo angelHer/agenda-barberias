@@ -14,17 +14,19 @@ export function NotaFija({ clienteId, nota }: { clienteId: string; nota: string 
   }, undefined);
 
   return (
-    <div className="flex flex-col gap-1 rounded-xl bg-[#2B2418] px-3.5 py-3">
+    <section className="flex flex-col gap-1.5" aria-labelledby="titulo-nota-fija">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-semibold text-amber">Siempre recuerda</span>
+        <h2 id="titulo-nota-fija" className="seccion font-normal text-night-muted">
+          Siempre recuerda
+        </h2>
         {!editando && (
-          <button type="button" onClick={() => setEditando(true)} aria-label="Editar nota" className="-my-2 flex size-11 items-center justify-center text-amber">
+          <button type="button" onClick={() => setEditando(true)} aria-label="Editar nota" className="-my-2 flex size-11 items-center justify-center text-acento-noche">
             <Pencil size={16} aria-hidden="true" />
           </button>
         )}
       </div>
       {editando ? (
-        <form action={accion} className="flex flex-col gap-2">
+        <form action={accion} className="flex flex-col gap-2 rounded-xl bg-night-card p-3">
           <input type="hidden" name="clienteId" value={clienteId} />
           <label htmlFor="nota-fija" className="sr-only">
             Nota fija del cliente
@@ -35,21 +37,21 @@ export function NotaFija({ clienteId, nota }: { clienteId: string; nota: string 
             rows={3}
             defaultValue={nota ?? ""}
             maxLength={500}
-            className="resize-none rounded-lg border-2 border-night-line-2 bg-night px-3 py-2 text-sm text-night-text outline-none focus:border-amber"
+            className="resize-none rounded-lg border-2 border-night-line-2 bg-night-line-2 px-3 py-2 text-[17px] text-white outline-none focus:border-acento-noche"
           />
-          {estado?.error && <span className="text-xs text-amber">{estado.error}</span>}
+          {estado?.error && <span className="text-xs text-peligro-noche">{estado.error}</span>}
           <div className="flex gap-2">
-            <button type="button" onClick={() => setEditando(false)} className="h-11 flex-1 rounded-lg border-2 border-night-line-2 text-sm font-semibold">
+            <button type="button" onClick={() => setEditando(false)} className="h-11 flex-1 rounded-full bg-night-line-2 text-[15px] font-semibold">
               Cancelar
             </button>
-            <button type="submit" disabled={guardando} className="h-11 flex-1 rounded-lg bg-amber text-sm font-semibold text-ink">
+            <button type="submit" disabled={guardando} className="h-11 flex-1 rounded-full bg-white text-[15px] font-semibold text-black">
               {guardando ? "Guardando…" : "Guardar"}
             </button>
           </div>
         </form>
       ) : (
-        <p className="text-sm leading-snug">{nota || "Sin nota todavía. Toca el lápiz para agregar algo que no se debe olvidar."}</p>
+        <p className="rounded-xl bg-night-card px-4 py-3 text-[17px] leading-[1.35]">{nota || "Sin nota todavía. Toca el lápiz para agregar algo que no se debe olvidar."}</p>
       )}
-    </div>
+    </section>
   );
 }

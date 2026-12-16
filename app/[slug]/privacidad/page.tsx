@@ -13,7 +13,7 @@ export default async function AvisoPrivacidad({ params }: PageProps<"/[slug]/pri
       <Link href={`/${slug}`} aria-label="Regresar" className="flex size-11 items-center justify-center rounded-xl border-2 border-line">
         <ChevronLeft size={20} aria-hidden="true" />
       </Link>
-      <h1 className="text-[28px] leading-tight font-extrabold">Aviso de privacidad</h1>
+      <h1 className="text-[28px] leading-tight font-bold">Aviso de privacidad</h1>
       <p className="text-sm text-muted">Versión {VERSION_AVISO_PRIVACIDAD}</p>
 
       <section className="flex flex-col gap-2">

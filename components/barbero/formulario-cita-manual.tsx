@@ -48,7 +48,7 @@ export function FormularioCitaManual(p: Props) {
       <fieldset className="flex flex-col gap-2">
         <legend className={`${etiqueta} mb-2`}>Cliente</legend>
         {cliente ? (
-          <div className="flex items-center gap-3 rounded-xl bg-night-card px-3 py-2.5">
+          <div key="elegido" className="flex items-center gap-3 rounded-xl bg-night-card px-3 py-2.5">
             <input type="hidden" name="clienteId" value={cliente.id} />
             <span className="flex flex-1 flex-col">
               <span className="font-semibold">{cliente.nombre}</span>
@@ -59,27 +59,29 @@ export function FormularioCitaManual(p: Props) {
             </button>
           </div>
         ) : nuevo ? (
-          <div className="flex flex-col gap-3 rounded-xl bg-night-card p-3">
+          <div key="nuevo" className="flex flex-col gap-3 rounded-xl bg-night-card p-3">
             <div className="flex flex-col gap-1.5">
               <label htmlFor="nuevoNombre" className={etiqueta}>
                 Nombre
               </label>
               <input id="nuevoNombre" name="nuevoNombre" autoComplete="off" className={inputBarbero} defaultValue={consulta.replace(/\d/g, "").trim()} />
-              {campos.nuevoNombre && <span className="text-xs text-amber">{campos.nuevoNombre}</span>}
+              {campos.nuevoNombre && <span className="text-xs text-peligro-noche">{campos.nuevoNombre}</span>}
             </div>
             <div className="flex flex-col gap-1.5">
               <label htmlFor="nuevoTelefono" className={etiqueta}>
                 Celular (10 dígitos)
               </label>
               <input id="nuevoTelefono" name="nuevoTelefono" type="tel" inputMode="numeric" autoComplete="off" className={inputBarbero} defaultValue={consulta.replace(/\D/g, "")} />
-              {campos.nuevoTelefono && <span className="text-xs text-amber">{campos.nuevoTelefono}</span>}
+              {campos.nuevoTelefono && <span className="text-xs text-peligro-noche">{campos.nuevoTelefono}</span>}
             </div>
             <button type="button" onClick={() => setNuevo(false)} className="min-h-11 self-start text-sm font-semibold text-night-muted underline">
               Buscar uno existente
             </button>
           </div>
         ) : (
-          <div className="flex flex-col gap-2">
+          // Distinct keys per branch: otherwise React reuses the controlled search <input> as the
+          // uncontrolled "Nombre" field and warns about switching from controlled to uncontrolled.
+          <div key="buscar" className="flex flex-col gap-2">
             <div className="relative">
               <Search size={18} aria-hidden="true" className="absolute top-1/2 left-3 -translate-y-1/2 text-night-muted" />
               <input
@@ -106,10 +108,10 @@ export function FormularioCitaManual(p: Props) {
                 ))}
               </ul>
             )}
-            <button type="button" onClick={() => setNuevo(true)} className="min-h-11 self-start text-sm font-semibold text-amber">
+            <button type="button" onClick={() => setNuevo(true)} className="min-h-11 self-start text-sm font-semibold text-acento-noche">
               + Cliente nuevo
             </button>
-            {(campos.nuevoNombre || campos.nuevoTelefono) && <span className="text-xs text-amber">Elige o crea un cliente.</span>}
+            {(campos.nuevoNombre || campos.nuevoTelefono) && <span className="text-xs text-peligro-noche">Elige o crea un cliente.</span>}
           </div>
         )}
       </fieldset>
@@ -141,7 +143,7 @@ export function FormularioCitaManual(p: Props) {
       </div>
 
       <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl bg-night-card px-3">
-        <input type="checkbox" name="ahora" checked={ahora} onChange={(e) => setAhora(e.target.checked)} className="size-5 accent-amber" />
+        <input type="checkbox" name="ahora" checked={ahora} onChange={(e) => setAhora(e.target.checked)} className="size-5 accent-acento-noche" />
         <span className="flex flex-col">
           <span className="font-semibold">Ahora</span>
           <span className="text-xs text-night-muted">Para quien llegó sin cita</span>
@@ -164,15 +166,15 @@ export function FormularioCitaManual(p: Props) {
           </div>
         </div>
       )}
-      {campos.hora && <span className="-mt-2 text-xs text-amber">{campos.hora}</span>}
+      {campos.hora && <span className="-mt-2 text-xs text-peligro-noche">{campos.hora}</span>}
 
       <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl bg-night-card px-3">
-        <input type="checkbox" name="enviarWa" defaultChecked className="size-5 accent-amber" />
+        <input type="checkbox" name="enviarWa" defaultChecked className="size-5 accent-acento-noche" />
         <span className="font-semibold">Mandar confirmación por WhatsApp</span>
       </label>
 
       {estado?.error && (
-        <p role="alert" className="rounded-xl bg-night-card px-3 py-2 text-sm font-medium text-amber">
+        <p role="alert" className="rounded-xl bg-night-card px-3 py-2 text-sm font-medium text-peligro-noche">
           {estado.error}
         </p>
       )}

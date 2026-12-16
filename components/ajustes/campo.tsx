@@ -8,7 +8,7 @@ export function Campo({ id, etiqueta, error, ayuda, children }: { id: string; et
       </label>
       {children}
       {ayuda && !error && <span className="text-xs text-night-muted">{ayuda}</span>}
-      {error && <span className="text-xs text-amber">{error}</span>}
+      {error && <span className="text-xs text-peligro-noche">{error}</span>}
     </div>
   );
 }
@@ -16,7 +16,7 @@ export function Campo({ id, etiqueta, error, ayuda, children }: { id: string; et
 export function Aviso({ estado }: { estado: { error?: string; ok?: boolean } | undefined }) {
   if (estado?.error)
     return (
-      <p role="alert" className="text-sm text-amber">
+      <p role="alert" className="text-sm text-peligro-noche">
         {estado.error}
       </p>
     );
