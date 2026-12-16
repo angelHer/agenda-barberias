@@ -3,7 +3,8 @@
  *
  *   npm run nueva-barberia -- --nombre "Barbería Don Memo" --slug don-memo --email memo@correo.mx
  *
- * Options: --barbero "Memo" (owner's barber profile), --password (otherwise one is generated).
+ * Options: --barbero "Memo" (owner's barber profile), --password (otherwise one is generated),
+ * --responsable, --domicilio, --contacto (privacy notice data; can also be filled later in Ajustes → Datos).
  * Uses NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY from the environment or .env.local.
  */
 import { randomBytes } from "node:crypto";
@@ -29,7 +30,16 @@ function fallar(mensaje: string): never {
 async function main() {
   if (existsSync(".env.local")) process.loadEnvFile(".env.local");
   const { values } = parseArgs({
-    options: { nombre: { type: "string" }, slug: { type: "string" }, email: { type: "string" }, barbero: { type: "string" }, password: { type: "string" } },
+    options: {
+      nombre: { type: "string" },
+      slug: { type: "string" },
+      email: { type: "string" },
+      barbero: { type: "string" },
+      password: { type: "string" },
+      responsable: { type: "string" },
+      domicilio: { type: "string" },
+      contacto: { type: "string" },
+    },
   });
   const nombre = values.nombre?.trim();
   const slug = values.slug?.trim().toLowerCase();
@@ -46,6 +56,13 @@ async function main() {
   const { data: existe } = await db.from("barberias").select("id").eq("slug", slug).maybeSingle();
   if (existe) fallar(`Ya existe una barbería con el slug "${slug}".`);
 
+  const privacidad = {
+    privacidad_responsable: values.responsable?.trim() || null,
+    privacidad_domicilio: values.domicilio?.trim() || null,
+    privacidad_contacto: values.contacto?.trim() || null,
+  };
+  const avisoIncompleto = Object.values(privacidad).some((v) => !v);
+
   const password = values.password ?? randomBytes(9).toString("base64url");
   const nombreBarbero = values.barbero?.trim() || email.split("@")[0].replace(/^\w/, (c) => c.toUpperCase());
 
@@ -55,7 +72,7 @@ async function main() {
 
   let barberiaId: string | undefined;
   try {
-    const { data: barberia, error } = await db.from("barberias").insert({ nombre, slug }).select("id").single();
+    const { data: barberia, error } = await db.from("barberias").insert({ nombre, slug, ...privacidad }).select("id").single();
     if (error) throw error;
     barberiaId = barberia.id;
     const { data: barbero, error: e2 } = await db.from("barberos").insert({ barberia_id: barberiaId, nombre: nombreBarbero, orden: 1 }).select("id").single();
@@ -85,6 +102,9 @@ async function main() {
   Contraseña:          ${password}
 
   Siguiente paso: entra al panel → Ajustes para poner logo, dirección, teléfono y barberos.
+`);
+  if (avisoIncompleto)
+    console.log(`  ⚠ Falta completar el aviso de privacidad (responsable, domicilio y contacto) en Ajustes → Datos.
 `);
 }
 

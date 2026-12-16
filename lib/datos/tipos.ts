@@ -9,6 +9,9 @@ export type Barberia = {
   anticipacion_min_minutos: number;
   ventana_max_dias: number;
   cancelacion_limite_horas: number;
+  privacidad_responsable: string | null;
+  privacidad_domicilio: string | null;
+  privacidad_contacto: string | null;
 };
 
 export type Servicio = {
@@ -41,4 +44,4 @@ export type CitaFila = {
 
 export const ESTADOS_ACTIVOS: EstadoCita[] = ["pendiente", "confirmada", "en_curso"];
 export const COLUMNAS_BARBERIA =
-  "id,nombre,slug,direccion,telefono,logo_url,zona_horaria,anticipacion_min_minutos,ventana_max_dias,cancelacion_limite_horas";
+  "id,nombre,slug,direccion,telefono,logo_url,zona_horaria,anticipacion_min_minutos,ventana_max_dias,cancelacion_limite_horas,privacidad_responsable,privacidad_domicilio,privacidad_contacto";
